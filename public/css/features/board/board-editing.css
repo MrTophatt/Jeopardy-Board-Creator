@@ -1,0 +1,183 @@
+/* Underline editable text when it can be hovered. */
+.board-title-input:not(:disabled):hover,
+.category-name:not([readonly]):hover,
+.point-value:not([readonly]):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.point-value:not([readonly]):focus {
+  background: transparent;
+}
+
+/* Make row handles taller and keep the column handles wider. */
+.row-action-tab {
+  width: 82px;
+  height: 60px;
+  gap: 4px;
+}
+
+.column-action-tab {
+  width: 56px;
+  height: 82px;
+  gap: 3px;
+}
+
+.action-tab .icon-button {
+  width: 50px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.row-action-tab .icon-button {
+  width: 36px;
+  height: 52px;
+  flex: 0 0 36px;
+}
+
+.column-action-tab .icon-button {
+  flex: 0 0 36px;
+}
+
+.board-add-control {
+  position: absolute;
+  z-index: 5;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #111b59;
+  border-radius: 4px;
+  padding: 0;
+  background: #3549bd;
+  color: #fff;
+  font: 600 30px/1 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: auto;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.board-add-control:hover,
+.board-add-control:focus-visible {
+  background: #465ce0;
+  color: #fff;
+}
+
+.board-add-control:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.board-add-glyph {
+  display: block;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+.editor-screen.is-previewing .editor-toolbar {
+  display: none;
+}
+
+.editor-screen.is-previewing .board-workspace {
+  height: 100vh;
+  min-height: 440px;
+  padding: 24px 4vw;
+}
+
+.board-display-title-wrap {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.board-display-title {
+  margin: 0;
+  color: #a7b3e6;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.preview-exit-button {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 1040;
+  display: none;
+  min-height: 38px;
+}
+
+.editor-screen.is-previewing .preview-exit-button {
+  display: inline-flex;
+}
+
+.board-workspace.is-previewing .board-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (max-width: 850px) {
+  .editor-screen.is-previewing .board-workspace {
+    height: 100vh;
+    padding: 18px 12px;
+  }
+
+  .preview-exit-button {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 575px) {
+  .editor-screen.is-previewing .board-workspace {
+    padding: 58px 7px 12px;
+  }
+
+  .board-display-title-wrap {
+    margin-bottom: 14px;
+  }
+
+  .board-display-title {
+    font-size: 30px;
+  }
+
+  .preview-exit-button {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 850px) {
+  .row-action-tab {
+    width: 56px;
+    height: 48px;
+  }
+
+  .column-action-tab {
+    width: 52px;
+    height: 64px;
+  }
+
+  .action-tab .icon-button {
+    width: 44px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .row-action-tab .icon-button {
+    width: 25px;
+    height: 42px;
+    flex-basis: 25px;
+  }
+
+  .column-action-tab .icon-button {
+    flex-basis: 30px;
+  }
+}

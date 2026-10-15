@@ -1,0 +1,27 @@
+<div class="editor-screen d-none" id="editor-screen">
+  <%- include('editor-toolbar') %>
+  <button class="btn btn-light align-items-center gap-2 shadow-sm fw-semibold preview-exit-button" id="exit-preview" type="button">
+    <i class="bi bi-x-lg" aria-hidden="true"></i><span>Exit preview</span>
+  </button>
+
+  <main class="board-workspace" id="board-workspace">
+    <div class="board-display-title-wrap d-none">
+      <h1 class="board-display-title" id="board-display-title"></h1>
+    </div>
+    <div class="board-viewport">
+      <div class="game-board-grid" id="game-board" aria-label="Jeopardy board"></div>
+    </div>
+    <section class="live-scoreboard d-none" id="live-scoreboard" aria-label="Live game scores" aria-live="polite">
+      <div class="live-scoreboard-heading">
+        <h2>Players</h2>
+        <span class="live-scoreboard-status" id="live-scoreboard-status"></span>
+      </div>
+      <div class="live-scoreboard-list" id="live-scoreboard-list"></div>
+    </section>
+      <div class="live-bar d-none d-flex align-items-center gap-2" id="live-bar">
+      <span class="d-flex align-items-center gap-1"><i class="bi bi-broadcast-pin" aria-hidden="true"></i> <span id="live-label">Live game</span></span>
+      <button class="btn btn-link btn-sm" id="open-host-controls">PIN <strong id="live-pin">------</strong></button>
+      <button class="btn btn-link btn-sm d-none" id="live-leave-game" type="button">Leave</button>
+    </div>
+  </main>
+</div>

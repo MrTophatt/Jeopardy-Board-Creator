@@ -1,0 +1,36 @@
+<header class="editor-toolbar">
+  <div class="toolbar-leading d-flex align-items-center gap-2">
+    <button class="btn btn-outline-secondary toolbar-button toolbar-back-button" id="back-to-boards" type="button" aria-label="Back to boards">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i><span>Back</span>
+    </button>
+    <div class="toolbar-control-group d-flex gap-1" role="group" aria-label="Undo and redo">
+      <button class="btn btn-outline-secondary toolbar-button" id="undo-button" type="button" title="Undo" aria-label="Undo" disabled>
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Undo</span>
+      </button>
+      <button class="btn btn-outline-secondary toolbar-button" id="redo-button" type="button" title="Redo" aria-label="Redo" disabled>
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Redo</span>
+      </button>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary toolbar-button toolbar-more" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Board options">
+        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i><span>More</span>
+      </button>
+      <ul class="dropdown-menu">
+        <li><button class="dropdown-item" id="import-button" type="button"><i class="bi bi-download me-2"></i>Import board</button></li>
+        <li><button class="dropdown-item" id="export-button" type="button"><i class="bi bi-upload me-2"></i>Export board</button></li>
+      </ul>
+    </div>
+  </div>
+  <label class="toolbar-title-wrap" for="board-title">
+    <input id="board-title" class="form-control board-title-input" type="text" maxlength="60" aria-label="Board title" placeholder="Enter Title">
+  </label>
+  <div class="toolbar-end d-flex align-items-center gap-2">
+    <button class="btn btn-outline-secondary toolbar-button" id="preview-board" type="button">
+      <i class="bi bi-eye" aria-hidden="true"></i><span>Preview</span>
+    </button>
+    <button class="btn btn-outline-secondary toolbar-button" id="host-button" type="button">
+      <i class="bi bi-broadcast-pin" aria-hidden="true"></i><span>Host game</span>
+    </button>
+  </div>
+  <input id="board-file" type="file" accept="application/json,.json" hidden>
+</header>

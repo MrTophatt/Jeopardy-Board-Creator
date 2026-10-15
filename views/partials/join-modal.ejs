@@ -1,0 +1,22 @@
+<div class="modal fade" id="join-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content simple-modal-content">
+      <form id="join-form">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Join game</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label" for="join-pin">Game PIN</label>
+          <input class="form-control mb-3" id="join-pin" type="text" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" maxlength="6" pattern="[A-Za-z0-9]{6}" spellcheck="false" required>
+          <label class="form-label" for="join-name">Your name</label>
+          <input class="form-control" id="join-name" maxlength="24" required>
+          <div class="form-text text-danger mt-2" id="join-error"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Join</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

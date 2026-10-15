@@ -1,0 +1,41 @@
+<div class="modal fade" id="clue-editor-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered clue-editor-dialog">
+    <div class="modal-content clue-editor-content">
+      <header class="clue-editor-header d-flex align-items-center justify-content-between gap-3 px-2 py-1">
+        <h1 id="clue-editor-context">Enter Category Name for 100</h1>
+        <button class="btn btn-link btn-sm p-0 text-white text-decoration-none fst-italic close-without-saving" type="button" data-bs-dismiss="modal">Close without Saving [ESC]</button>
+      </header>
+      <main class="clue-editor-body p-3 p-md-4">
+        <div class="row g-4">
+          <section class="col-md-6">
+            <label class="form-label editor-label" for="question-markdown">Question Prompt</label>
+            <div class="markdown-editor" id="question-editor">
+              <%- include('markdown-toolbar', { label: 'Question formatting' }) %>
+              <input class="d-none" type="file" accept="image/png,image/jpeg,image/gif,image/webp" data-media-input="image" tabindex="-1" aria-hidden="true">
+              <input class="d-none" type="file" accept="video/*" data-media-input="video" tabindex="-1" aria-hidden="true">
+              <input class="d-none" type="file" accept="audio/*" data-media-input="audio" tabindex="-1" aria-hidden="true">
+              <textarea class="form-control" id="question-markdown" placeholder="Type something" spellcheck="true"></textarea>
+              <div class="markdown-preview d-none" aria-live="polite"></div>
+            </div>
+            <p class="editor-help">Traditionally phrased as a statement (ex: The third planet from the sun)</p>
+          </section>
+          <section class="col-md-6">
+            <label class="form-label editor-label" for="answer-markdown">Correct Response</label>
+            <div class="markdown-editor" id="answer-editor">
+              <%- include('markdown-toolbar', { label: 'Response formatting' }) %>
+              <input class="d-none" type="file" accept="image/png,image/jpeg,image/gif,image/webp" data-media-input="image" tabindex="-1" aria-hidden="true">
+              <input class="d-none" type="file" accept="video/*" data-media-input="video" tabindex="-1" aria-hidden="true">
+              <input class="d-none" type="file" accept="audio/*" data-media-input="audio" tabindex="-1" aria-hidden="true">
+              <textarea class="form-control" id="answer-markdown" placeholder="Type something" spellcheck="true"></textarea>
+              <div class="markdown-preview d-none" aria-live="polite"></div>
+            </div>
+            <p class="editor-help">Traditionally phrased as a question (ex: What is Earth?)</p>
+          </section>
+        </div>
+        <div class="editor-actions d-flex justify-content-center pt-3">
+          <button class="btn btn-primary" id="continue-clue" type="button">Continue</button>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

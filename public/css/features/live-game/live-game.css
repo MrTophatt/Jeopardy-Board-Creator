@@ -1,0 +1,259 @@
+.live-scoreboard {
+  flex: 0 0 clamp(108px, 15vh, 138px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  margin: 14px 86px 0 0;
+  padding: 0;
+}
+
+.live-scoreboard-heading {
+  display: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+
+.live-scoreboard-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.live-scoreboard-status {
+  display: block;
+  margin-top: 4px;
+  color: #c1ccff;
+  font-size: 12px;
+}
+
+.live-scoreboard.is-empty .live-scoreboard-heading {
+  display: flex;
+}
+
+.live-scoreboard-list {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--player-count, 1), minmax(160px, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+}
+
+.live-scoreboard.is-empty .live-scoreboard-list {
+  display: none;
+}
+
+.live-score-card {
+  width: min(100%, 190px);
+  min-width: 0;
+  min-height: 100%;
+  justify-self: center;
+  border: 1px solid #c5c8d2;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+}
+
+.live-score-identity {
+  width: 100%;
+  min-width: 0;
+}
+
+.live-score-name {
+  overflow: hidden;
+  color: #252a35;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.35;
+  padding-bottom: 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-score-total {
+  color: #293780;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.live-score-editor {
+  width: 100%;
+  margin-top: 1px;
+}
+
+body.player-mode .board-workspace,
+body.host-mode .board-workspace {
+  height: 100vh;
+  min-height: 440px;
+  padding-top: 0;
+}
+
+body.player-mode .live-bar {
+  z-index: 1080;
+}
+
+.live-score-input {
+  width: 78px;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 7px;
+  font-size: 14px;
+}
+
+.live-score-editor .btn {
+  width: 38px;
+  flex: 0 0 38px;
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.live-score-editor .btn i {
+  font-size: 14px;
+}
+
+.live-bar {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 3;
+  border: 1px solid #c9d5cd;
+  border-radius: 22px;
+  padding: 5px 8px 5px 12px;
+  background: #fff;
+  color: #3e724d;
+  font-size: 11px;
+}
+
+.live-bar .btn-link {
+  padding: 3px 6px;
+  color: #3a5fae;
+  text-decoration: none;
+}
+
+.join-address {
+  min-width: 0;
+  border: 1px solid #e3e5e8;
+  border-radius: 5px;
+  padding: 8px;
+  background: #f7f8fa;
+  color: #505562;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.join-address span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.join-address i {
+  flex: 0 0 auto;
+  font-size: 16px;
+}
+
+.join-address:hover,
+.join-address:focus-visible {
+  border-color: #b4bfd4;
+  background: #fff;
+  color: #303747;
+}
+
+.join-address:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #6b83d6;
+  outline-offset: 1px;
+}
+
+.host-share-label {
+  margin: 0 0 8px;
+  color: #696f7a;
+  font-size: 14px;
+}
+
+.pin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 12px 0;
+  border-radius: 6px;
+  padding: 11px;
+  background: #f0f2f8;
+}
+
+.pin-card span {
+  color: #7b8291;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.pin-card strong {
+  color: #283979;
+  font-size: 28px;
+  letter-spacing: .16em;
+}
+
+.player-count {
+  margin: 13px 0 4px;
+  color: #696f7a;
+  font-size: 14px;
+}
+
+.host-game-actions {
+  margin: 10px 0 12px;
+}
+
+@media (max-width: 850px) {
+
+  .live-scoreboard {
+    flex-basis: clamp(104px, 15vh, 126px);
+    margin-right: 54px;
+  }
+
+  body.player-mode .board-workspace {
+    height: 100vh;
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 575px) {
+
+  .live-scoreboard {
+    margin: 8px 54px 0 0;
+    flex-basis: clamp(100px, 15vh, 118px);
+  }
+
+  .live-score-name {
+    font-size: 21px;
+  }
+
+  .live-score-total {
+    font-size: 16px;
+  }
+
+  body.player-mode .board-workspace {
+    height: 100vh;
+    min-height: 480px;
+  }
+
+  .live-scoreboard-list {
+    gap: 7px;
+  }
+
+  .live-score-card {
+    width: min(100%, 190px);
+    min-height: 100%;
+    flex-basis: min(100%, 190px);
+    padding: 7px;
+  }
+}

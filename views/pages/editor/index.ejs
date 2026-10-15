@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../../partials/head', { title: 'Jeopardy Maker', styles: ['/css/shared/app.css', '/css/features/board/board.css', '/css/features/board/board-editing.css', '/css/features/clue-play/clue-play.css', '/css/pages/editor/editor-toolbar.css'] }) %>
+</head>
+<body data-page="editor">
+  <%- include('../../partials/start-screen') %>
+  <%- include('../../partials/board-workspace') %>
+  <%- include('../../partials/clue-editor-modal') %>
+  <%- include('../../partials/play-modal') %>
+  <%- include('../../partials/join-modal') %>
+  <%- include('../../partials/host-modal') %>
+  <%- include('../../partials/toast') %>
+  <%- include('../../partials/footer-scripts', { script: '/js/app.js' }) %>
+</body>
+</html>

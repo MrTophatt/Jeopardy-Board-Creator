@@ -1,0 +1,189 @@
+.editor-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 300px) minmax(0, 1fr);
+  grid-template-areas: "leading title end";
+  align-items: center;
+  gap: 14px;
+  margin: 16px 20px 0;
+  border: 1px solid #d9dce5;
+  border-radius: 7px;
+  padding: 8px 14px;
+  background: #f4f5fa;
+  color: #20232b;
+  box-shadow: 0 2px 8px #080d2812;
+}
+
+.toolbar-leading,
+.toolbar-end,
+.toolbar-control-group {
+  min-width: 0;
+}
+
+.toolbar-leading {
+  grid-area: leading;
+  justify-self: start;
+  min-width: 0;
+}
+
+.toolbar-end {
+  grid-area: end;
+  justify-self: end;
+}
+
+.toolbar-title-wrap {
+  grid-area: title;
+  display: block;
+  justify-self: center;
+  width: min(100%, 340px);
+  min-width: 0;
+  margin: 0;
+}
+
+.board-title-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  outline: 0;
+  padding: 6px 10px;
+  background: transparent;
+  color: #20232b;
+  font: 600 19px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.board-title-input::placeholder {
+  color: #70788a;
+  opacity: 1;
+}
+
+.board-title-input:focus {
+  border-color: #aeb7cb;
+  background: #fff;
+  box-shadow: 0 0 0 2px #7284d133;
+}
+
+.toolbar-button {
+  --bs-btn-color: #343944;
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #c8ccd6;
+  --bs-btn-hover-color: #202b58;
+  --bs-btn-hover-bg: #f9faff;
+  --bs-btn-hover-border-color: #aeb7cb;
+  --bs-btn-active-color: #202b58;
+  --bs-btn-active-bg: #edf0f8;
+  --bs-btn-active-border-color: #aeb7cb;
+  --bs-btn-disabled-color: #9b9da5;
+  --bs-btn-disabled-bg: #f1f2f5;
+  --bs-btn-disabled-border-color: #c8ccd6;
+  --bs-btn-border-radius: 5px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.toolbar-button i {
+  font-size: 16px;
+}
+
+.toolbar-button > i + span {
+  margin-inline-start: 6px !important;
+}
+
+.toolbar-back-button {
+  color: #4d5870;
+}
+
+.toolbar-back-button i {
+  color: #34478f;
+}
+
+.toolbar-more {
+  padding-right: 11px;
+  padding-left: 11px;
+}
+
+body.player-mode .editor-toolbar,
+body.host-mode .editor-toolbar,
+body.live-game-page .editor-toolbar {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .editor-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "leading end"
+      "title title";
+    gap: 8px 12px;
+    margin: 10px 10px 0;
+    padding: 8px 10px;
+  }
+
+  .toolbar-title-wrap {
+    width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 575px) {
+  .editor-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "leading leading"
+      "end end"
+      "title title";
+    gap: 8px;
+    margin: 8px 8px 0;
+    padding: 8px;
+  }
+
+  .toolbar-end {
+    justify-self: end;
+  }
+
+  .toolbar-button {
+    min-height: 36px;
+    padding: 5px 8px;
+    gap: 0;
+    font-size: 13px;
+  }
+
+  .toolbar-control-group button {
+    width: 36px;
+    padding: 5px;
+  }
+
+  .toolbar-control-group button span,
+  .toolbar-back-button span {
+    display: none;
+  }
+
+  .toolbar-title-wrap {
+    width: min(100%, 400px);
+  }
+
+  .board-title-input {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 700px) {
+  .toolbar-control-group button {
+    width: 36px;
+    padding: 5px;
+  }
+
+  .toolbar-control-group button span {
+    display: none;
+  }
+}

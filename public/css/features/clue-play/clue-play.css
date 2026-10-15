@@ -1,0 +1,454 @@
+.player-play-modal .btn-close {
+  display: none;
+}
+
+.clue-editor-dialog {
+  width: min(1000px, calc(100vw - 32px));
+  max-width: 1000px;
+}
+
+.clue-editor-content {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 760px);
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  background: #eee;
+}
+
+.clue-editor-header {
+  min-height: 39px;
+  background: #999;
+  color: #fff;
+}
+
+.clue-editor-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.clue-editor-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.editor-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.markdown-editor {
+  overflow: hidden;
+  border: 1px solid #bfc0c3;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 2px #00000012;
+}
+
+.markdown-toolbar {
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  overflow: visible;
+  border-bottom: 1px solid #c6c7ca;
+  padding: 3px 7px;
+  background: #fff;
+}
+
+.markdown-toolbar .btn-group {
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.markdown-toolbar .btn-group > .btn {
+  border-radius: 3px;
+}
+
+.markdown-toolbar button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 3px;
+  padding: 0 3px;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.markdown-toolbar button:hover,
+.markdown-toolbar button[aria-pressed="true"] {
+  background: #e8e8e8;
+}
+
+.markdown-editor .EasyMDEContainer {
+  width: 100%;
+  height: min(34vh, 280px);
+  min-height: 180px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.markdown-editor .CodeMirror {
+  height: 100%;
+  min-height: 180px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #fff;
+  color: #252525;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.markdown-editor .CodeMirror-lines {
+  padding: 13px 15px;
+}
+
+.markdown-editor .CodeMirror-focused {
+  box-shadow: none;
+}
+
+.markdown-preview {
+  width: 100%;
+  height: min(34vh, 280px);
+  min-height: 180px;
+  overflow: auto;
+  border: 0;
+  outline: 0;
+  padding: 13px 15px;
+  background: #fff;
+  color: #252525;
+  font: 16px/1.5 system-ui, sans-serif;
+  resize: vertical;
+}
+
+.markdown-preview > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview img,
+.markdown-preview video,
+.markdown-preview iframe {
+  max-width: 100%;
+}
+
+.markdown-preview .media-embed iframe,
+.markdown-preview .media-embed video {
+  width: min(100%, 500px);
+  aspect-ratio: 16 / 9;
+}
+
+.editor-help {
+  max-width: 560px;
+  margin: 2px 0 0;
+  color: #34383e;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.editor-actions .btn {
+  min-width: 100px;
+}
+
+.host-player-list {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.host-player-row {
+  padding: 8px 2px;
+  color: #4b505b;
+  font-size: 14px;
+}
+
+.play-question,
+.play-answer {
+  border-radius: 4px;
+  padding: 20px;
+  background: var(--board-blue);
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+}
+
+.play-answer {
+  margin-top: 12px;
+  background: #eef0f7;
+  color: #29345e;
+  font-size: 17px;
+}
+
+.play-answer-label {
+  margin-bottom: 5px;
+  color: #78809a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.clue-player-panel {
+  max-height: min(440px, calc(100vh - 190px));
+  overflow-y: auto;
+  color: #252a35;
+}
+
+.buzz-panel-heading {
+  font-size: 14px;
+}
+
+.buzz-panel-heading span {
+  color: #62708a;
+  font-size: 12px;
+}
+
+.clue-player-help {
+  margin-top: 3px;
+}
+
+.clue-player-list {
+  gap: 5px;
+  max-height: 245px;
+  overflow-y: auto;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clue-player-row {
+  min-height: 30px;
+  border: 0;
+  border-radius: 5px;
+  padding: 5px 7px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.clue-player-identity {
+  min-width: 0;
+}
+
+.clue-player-name {
+  overflow: hidden;
+  color: #29324a;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clue-player-score {
+  flex: 0 0 auto;
+  color: #737b8b;
+}
+
+.clue-player-empty {
+  border: 0;
+  border-radius: 5px;
+  padding: 8px;
+  background: #fff;
+  color: #737b8b;
+  font-size: 13px;
+}
+
+.buzz-order-position {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e6eaf5;
+  color: #293780;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.host-play-modal .modal-dialog {
+  max-width: min(920px, calc(100vw - 32px));
+}
+
+.host-play-modal .modal-body {
+  max-height: calc(100vh - 145px);
+  overflow-y: auto;
+}
+
+.host-play-layout {
+  align-items: start;
+}
+
+.host-clue-content,
+.host-clue-sidebar {
+  min-width: 0;
+}
+
+.host-clue-content .play-question {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 30px);
+}
+
+.host-clue-content .play-answer {
+  margin-top: 12px;
+}
+
+.host-clue-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.host-clue-sidebar .clue-player-panel {
+  margin: 0;
+}
+
+.player-play-modal .modal-content {
+  min-height: min(76vh, 660px);
+}
+
+.player-play-modal .modal-header .btn-close {
+  display: none;
+}
+
+.player-play-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+.player-play-modal #play-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.player-play-modal .play-question {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(20vh, 180px);
+  margin: 0;
+  font-size: clamp(22px, 3vw, 32px);
+}
+
+.player-play-modal .play-answer {
+  margin: 0;
+}
+
+.player-play-modal .modal-footer {
+  display: none;
+}
+
+.player-buzz-button {
+  width: min(100%, 260px);
+  min-height: 60px;
+  align-self: center;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 650;
+  box-shadow: 0 4px 12px #0b1a6333;
+}
+
+.player-buzz-button:disabled {
+  opacity: .78;
+}
+
+.media-embed {
+  margin: 12px auto 0;
+}
+
+.media-embed audio,
+.media-embed video {
+  width: min(100%, 560px);
+}
+
+.media-embed iframe {
+  width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+@media (max-width: 850px) {
+
+  .clue-editor-body {
+    overflow-x: hidden;
+  }
+
+  .clue-editor-dialog {
+    width: min(760px, calc(100vw - 24px));
+  }
+
+  .editor-label {
+    font-size: 18px;
+  }
+
+  .editor-help {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .host-clue-content .play-question {
+    min-height: 140px;
+  }
+
+  .clue-player-list {
+    max-height: 190px;
+  }
+}
+
+@media (max-width: 575px) {
+
+  .clue-editor-header h1 {
+    font-size: 13px;
+  }
+
+  .clue-editor-dialog {
+    width: calc(100vw - 16px);
+    margin: 8px auto;
+  }
+
+  .clue-editor-content {
+    max-height: calc(100vh - 16px);
+  }
+
+  .markdown-editor .EasyMDEContainer,
+  .markdown-preview {
+    height: 200px;
+    min-height: 150px;
+  }
+
+  .markdown-editor .CodeMirror {
+    min-height: 150px;
+  }
+}
+
+.close-without-saving {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .close-without-saving {
+    font-size: 11px;
+  }
+}
