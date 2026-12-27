@@ -4,10 +4,10 @@
   z-index: 1030;
   min-height: 66px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) minmax(180px, 300px) minmax(max-content, 1fr);
   grid-template-areas: "leading title end";
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
   margin: 16px 20px 0;
   border: 1px solid #d9dce5;
   border-radius: 7px;
@@ -68,51 +68,6 @@
   box-shadow: 0 0 0 2px #7284d133;
 }
 
-.toolbar-button {
-  --bs-btn-color: #343944;
-  --bs-btn-bg: #fff;
-  --bs-btn-border-color: #c8ccd6;
-  --bs-btn-hover-color: #202b58;
-  --bs-btn-hover-bg: #f9faff;
-  --bs-btn-hover-border-color: #aeb7cb;
-  --bs-btn-active-color: #202b58;
-  --bs-btn-active-bg: #edf0f8;
-  --bs-btn-active-border-color: #aeb7cb;
-  --bs-btn-disabled-color: #9b9da5;
-  --bs-btn-disabled-bg: #f1f2f5;
-  --bs-btn-disabled-border-color: #c8ccd6;
-  --bs-btn-border-radius: 5px;
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  font-size: 14px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.toolbar-button i {
-  font-size: 16px;
-}
-
-.toolbar-button > i + span {
-  margin-inline-start: 6px !important;
-}
-
-.toolbar-back-button {
-  color: #4d5870;
-}
-
-.toolbar-back-button i {
-  color: #34478f;
-}
-
-.toolbar-more {
-  padding-right: 11px;
-  padding-left: 11px;
-}
-
 body.player-mode .editor-toolbar,
 body.host-mode .editor-toolbar,
 body.live-game-page .editor-toolbar {
@@ -125,7 +80,6 @@ body.live-game-page .editor-toolbar {
     grid-template-areas:
       "leading end"
       "title title";
-    gap: 8px 12px;
     margin: 10px 10px 0;
     padding: 8px 10px;
   }
@@ -135,55 +89,239 @@ body.live-game-page .editor-toolbar {
   }
 }
 
-@media (max-width: 575px) {
+/* Phones and small tablets: back, title and accessibility on the first row, then one row of
+   equally spaced buttons. */
+@media (max-width: 850px) {
   .editor-toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "leading leading"
-      "end end"
-      "title title";
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 8px 8px 0;
-    padding: 8px;
+    padding: 10px;
   }
 
-  .toolbar-end {
-    justify-self: end;
+  .editor-toolbar > :is(.toolbar-leading, .toolbar-end),
+  .toolbar-control-group {
+    display: contents !important;
   }
 
-  .toolbar-button {
-    min-height: 36px;
-    padding: 5px 8px;
-    gap: 0;
-    font-size: 13px;
+  .editor-toolbar .btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    order: 4;
   }
 
-  .toolbar-control-group button {
-    width: 36px;
-    padding: 5px;
+  .editor-toolbar .dropdown {
+    order: 4;
   }
 
-  .toolbar-control-group button span,
-  .toolbar-back-button span {
+  .editor-toolbar .toolbar-back-button {
+    order: 1;
+  }
+
+  /* As wide as the row allows, so the other buttons always start on the next one. */
+  .toolbar-title-wrap {
+    order: 2;
+    flex: 1 1 calc(100% - 108px);
+    width: auto;
+    max-width: calc(100% - 108px);
+  }
+
+  .editor-toolbar .access-button {
+    order: 3;
+  }
+
+  .editor-toolbar :is(#preview-board, #host-button) {
+    flex: 1 1 auto;
+    order: 5;
+    padding-inline: 8px;
+  }
+
+  .editor-toolbar :is(#undo-button, #redo-button, .toolbar-back-button, .toolbar-more, .access-button) {
+    width: 44px;
+    padding-inline: 0;
+  }
+
+  .editor-toolbar :is(#undo-button, #redo-button, .toolbar-back-button, .toolbar-more) span {
     display: none;
   }
 
-  .toolbar-title-wrap {
-    width: min(100%, 400px);
+  .editor-toolbar .folder-tabs {
+    order: 6;
+    flex: 1 0 100%;
+    min-width: 0;
+    padding: 10px 3px 2px;
   }
 
   .board-title-input {
-    font-size: 17px;
+    min-height: 44px;
+    font-size: calc(17px * var(--text-scale, 1));
   }
 }
 
-@media (min-width: 576px) and (max-width: 700px) {
-  .toolbar-control-group button {
-    width: 36px;
-    padding: 5px;
+@media (min-width: 576px) and (max-width: 850px) {
+  .editor-toolbar :is(#preview-board, #host-button) {
+    flex: 0 0 auto;
+    padding-inline: 18px;
   }
 
-  .toolbar-control-group button span {
+  .editor-toolbar #preview-board {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .editor-toolbar {
+    gap: 8px;
+  }
+
+  .editor-toolbar :is(#preview-board, #host-button) i {
     display: none;
   }
+}
+
+/* Large text needs the room that these labels take. The arrows and their tooltips say the same. */
+@media (min-width: 851px) and (max-width: 1500px) {
+  html:is([data-text="120"], [data-text="145"]) .toolbar-control-group .btn span {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .toolbar-control-group button {
+    min-width: 40px;
+    min-height: 42px;
+  }
+
+  .editor-toolbar .dropdown-item {
+    min-height: 44px;
+  }
+}
+
+
+.folder-tabs {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  border-top: 1px solid #d9dce5;
+  padding: 8px 3px 0;
+}
+
+/* Fingers swipe the row. A scrollbar would only cover the tabs. */
+@media (pointer: coarse), (max-width: 850px) {
+  .folder-tabs {
+    scrollbar-width: none;
+  }
+
+  .folder-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.editor-toolbar .folder-tabs-name {
+  flex: 0 0 auto;
+  max-width: 200px;
+  overflow: hidden;
+  margin-right: 6px;
+  color: #34478f;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-toolbar .folder-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  min-height: 38px;
+  border: 1px solid #c8ccd6;
+  border-radius: 6px;
+  background: #fff;
+  color: #343944;
+  font-size: calc(14px * var(--text-scale, 1));
+  white-space: nowrap;
+}
+
+.editor-toolbar .folder-tab[data-tab-board] {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.editor-toolbar .folder-tab :is(.folder-tab-open, .folder-tab-remove) {
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.editor-toolbar .folder-tab .folder-tab-open {
+  max-width: 220px;
+  overflow: hidden;
+  padding: 4px 4px 4px 12px;
+  text-overflow: ellipsis;
+}
+
+.editor-toolbar .folder-tab .folder-tab-remove {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  padding: 0;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.editor-toolbar .folder-tab .folder-tab-remove:hover {
+  opacity: 1;
+}
+
+.editor-toolbar .folder-tab:not(.is-current):hover {
+  background: var(--button-hover);
+}
+
+.editor-toolbar .folder-tab.is-current {
+  border-color: #2a3698;
+  background: #2a3698;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .editor-toolbar .folder-tab {
+    min-height: 44px;
+  }
+
+  .editor-toolbar .folder-tab .folder-tab-remove {
+    width: 40px;
+  }
+}
+
+.board-workspace.is-sliding {
+  position: relative;
+  overflow: hidden;
+}
+
+.editor-toolbar .folder-tab:hover {
+  border-color: #34478f;
+}
+
+.editor-toolbar .folder-tab.is-current {
+  border-color: #2a3698;
+  background: #2a3698;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* The row scrolls when it is too narrow, so nothing in it may shrink. */
+.editor-toolbar .folder-tab-add {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }

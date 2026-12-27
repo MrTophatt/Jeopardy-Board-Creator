@@ -1,1 +1,19 @@
+# Installed packages
 node_modules/
+
+# Running this site on its own server
+.operator.sock
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Personal tools
+test/
+
+# Private settings, logs and personal editor files
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+.DS_Store

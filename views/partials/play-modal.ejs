@@ -1,12 +1,17 @@
-<div class="modal fade" id="play-modal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content simple-modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="play-title">Clue</h2>
-        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal fade" id="play-modal" tabindex="-1" aria-labelledby="play-title" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content clue-screen">
+      <div class="modal-header clue-screen-header">
+        <h2 class="modal-title" id="play-title">Clue</h2>
+        <div class="clue-screen-tools">
+          <button class="btn btn-secondary" id="read-clue" type="button" aria-label="Read aloud" title="Read aloud"><i class="bi bi-volume-up" aria-hidden="true"></i></button>
+          <button class="btn btn-secondary clue-leave" type="button" data-leave-game><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Leave</span></button>
+          <%- include('accessibility-button') %>
+        </div>
       </div>
       <div class="modal-body" id="play-content"></div>
       <div class="modal-footer" id="play-actions"></div>
+      <div class="visually-hidden sr-announcer" aria-live="assertive"></div>
     </div>
   </div>
 </div>

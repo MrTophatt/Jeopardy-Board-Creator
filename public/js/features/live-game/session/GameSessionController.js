@@ -1,34 +1,43 @@
 import { GamePin } from '../services/GamePin.js';
+import { LiveUpdates } from '../services/LiveUpdates.js';
+import { ServerClock } from '../services/ServerClock.js';
+
+const BUZZ_ATTEMPTS = 4;
+const BUZZ_TIMEOUT = 4000;
 
 class GameSessionController {
   constructor(gameService, callbacks = {}) {
     this.games = gameService;
     this.hostGame = null;
     this.playerGame = null;
-    this.pollTimer = null;
+    this.updates = null;
+    this.clock = null;
+    this.liveRound = null;
     this.restoreTimer = null;
     this.hostSessionKey = 'jeopardy.hostSession';
     this.playerSessionKey = 'jeopardy.playerSession';
     this.onHostState = callbacks.onHostState || (() => {});
     this.onPlayerState = callbacks.onPlayerState || (() => {});
     this.onUnavailable = callbacks.onUnavailable || (() => {});
+    this.onConnection = callbacks.onConnection || (() => {});
   }
 
-  async hostBoard(board) {
+  async hostBoards(boards, settings) {
     if (this.hostGame || this.playerGame) {
       throw new Error('End or leave the current game before hosting another.');
     }
 
-    const result = await this.games.host(board);
+    const result = await this.games.host(boards, settings);
     this.cancelSessionRestore();
     this.hostGame = {
       pin: result.pin,
       token: result.token,
-      state: result.state
+      state: result.state,
+      boardUpdatedAt: result.state.updatedAt
     };
     this.clearPlayerSession();
     this.saveHostSession();
-    this.startPolling();
+    this.startUpdates();
     return result;
   }
 
@@ -42,13 +51,14 @@ class GameSessionController {
     this.playerGame = {
       pin,
       playerId: result.playerId,
+      playerKey: result.playerKey,
       name,
       state: result.state,
-      lastUpdate: result.state.updatedAt
+      boardUpdatedAt: result.state.updatedAt
     };
     this.clearHostSession();
     this.savePlayerSession();
-    this.startPolling();
+    this.startUpdates();
     return result;
   }
 
@@ -74,9 +84,9 @@ class GameSessionController {
     }
 
     const savedPlayer = this.readSession(this.playerSessionKey);
-    if (savedPlayer?.pin && savedPlayer?.playerId) {
+    if (savedPlayer?.pin && savedPlayer?.playerId && savedPlayer?.playerKey) {
       if (routePin && GamePin.normalize(savedPlayer.pin) !== routePin) {
-        await this.games.leave(savedPlayer.pin, savedPlayer.playerId).catch(() => null);
+        await this.games.leave(savedPlayer.pin, savedPlayer.playerKey).catch(() => null);
         this.clearPlayerSession();
         return null;
       }
@@ -94,15 +104,16 @@ class GameSessionController {
   async restoreHostGame(savedSession) {
     const pin = GamePin.normalize(savedSession.pin);
     try {
-      const state = await this.games.getState(pin, savedSession.token);
+      const state = await this.games.getState(pin, { hostToken: savedSession.token });
       this.hostGame = {
         pin,
         token: savedSession.token,
-        state
+        state,
+        boardUpdatedAt: state.updatedAt
       };
       this.clearPlayerSession();
       this.saveHostSession();
-      this.startPolling();
+      this.startUpdates();
       this.onHostState(state, 'restore');
       return state;
     } catch (error) {
@@ -118,8 +129,8 @@ class GameSessionController {
   async restorePlayerGame(savedSession) {
     const pin = GamePin.normalize(savedSession.pin);
     try {
-      const state = await this.games.getState(pin);
-      const player = state.players?.find(item => item.id === savedSession.playerId);
+      const state = await this.games.getState(pin, { playerKey: savedSession.playerKey });
+      const player = this.findPerson(state, savedSession.playerId);
       if (!player) {
         this.clearPlayerSession();
         return null;
@@ -128,13 +139,14 @@ class GameSessionController {
       this.playerGame = {
         pin,
         playerId: player.id,
+        playerKey: savedSession.playerKey,
         name: player.name,
         state,
-        lastUpdate: state.updatedAt
+        boardUpdatedAt: state.updatedAt
       };
       this.clearHostSession();
       this.savePlayerSession();
-      this.startPolling();
+      this.startUpdates();
       this.onPlayerState(state);
       return state;
     } catch (error) {
@@ -189,23 +201,73 @@ class GameSessionController {
       action,
       ...details
     });
-    this.hostGame.state = state;
-    this.onHostState(state, action);
-    return state;
+    if (!this.hostGame) {
+      return null;
+    }
+    this.mergeState(this.hostGame, state);
+    this.onHostState(this.hostGame.state, action);
+    return this.hostGame.state;
   }
 
-  async buzz() {
-    if (!this.playerGame) {
+  // Milliseconds until the scheduled opening, so every device lights its button together.
+  untilBuzzersOpen(state) {
+    if (!this.clock?.isReady || !Number.isFinite(state.buzzersOpenAt)) {
+      return 0;
+    }
+    return Math.min(3000, Math.max(0, this.clock.toLocal(state.buzzersOpenAt) - performance.now()));
+  }
+
+  // Remember when this device lit its button. Reaction time is measured from here.
+  markBuzzerLive(round) {
+    if (this.liveRound?.round !== round) {
+      this.liveRound = { round, at: performance.now() };
+      return true;
+    }
+    return false;
+  }
+
+  async buzz(pressedAt = performance.now()) {
+    const game = this.playerGame;
+    if (!game) {
       return null;
     }
 
-    const state = await this.games.act(this.playerGame.pin, {
-      action: 'buzz',
-      playerId: this.playerGame.playerId
-    });
-    this.playerGame.state = state;
-    this.playerGame.lastUpdate = state.updatedAt;
-    return state;
+    const press = { action: 'buzz' };
+    if (this.liveRound) {
+      press.round = this.liveRound.round;
+      press.reaction = Math.max(0, pressedAt - this.liveRound.at);
+    }
+
+    // Retrying is safe: the server counts one buzz per player and the reaction time stays the same.
+    for (let attempt = 1; ; attempt += 1) {
+      const timeout = new AbortController();
+      const timer = window.setTimeout(() => timeout.abort(), BUZZ_TIMEOUT);
+      try {
+        const state = await this.games.act(game.pin, press, { playerKey: game.playerKey, signal: timeout.signal });
+        this.mergeState(game, state);
+        return game.state;
+      } catch (error) {
+        if (error.status || attempt === BUZZ_ATTEMPTS || this.playerGame !== game) {
+          throw error;
+        }
+        await new Promise(resolve => window.setTimeout(resolve, 150 * attempt));
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+  }
+
+  async wager(amount) {
+    const game = this.playerGame;
+    this.mergeState(game, await this.games.act(game.pin, {
+      action: 'wager',
+      wager: amount
+    }, { playerKey: game.playerKey }));
+    return game.state;
+  }
+
+  findPerson(state, personId) {
+    return [...(state.players || []), ...(state.spectators || [])].find(person => person.id === personId);
   }
 
   async endHostGame() {
@@ -225,7 +287,7 @@ class GameSessionController {
     if (this.hostGame) {
       this.hostGame = null;
       this.clearHostSession();
-      this.stopPolling();
+      this.stopUpdates();
     }
   }
 
@@ -233,11 +295,11 @@ class GameSessionController {
     const playerGame = this.playerGame;
     this.cancelSessionRestore();
     this.playerGame = null;
-    this.stopPolling();
+    this.stopUpdates();
     this.clearPlayerSession();
 
     if (playerGame) {
-      return this.games.leave(playerGame.pin, playerGame.playerId).catch(() => null);
+      return this.games.leave(playerGame.pin, playerGame.playerKey).catch(() => null);
     }
 
     return Promise.resolve(null);
@@ -250,7 +312,8 @@ class GameSessionController {
 
     const playerSession = {
       pin: this.playerGame.pin,
-      playerId: this.playerGame.playerId
+      playerId: this.playerGame.playerId,
+      playerKey: this.playerGame.playerKey
     };
     try {
       window.sessionStorage.setItem(this.playerSessionKey, JSON.stringify(playerSession));
@@ -291,40 +354,87 @@ class GameSessionController {
     }
   }
 
-  startPolling() {
-    this.stopPolling();
-    this.pollTimer = window.setInterval(() => this.poll(), 1200);
+  startUpdates() {
+    this.stopUpdates();
+    const { hostGame, playerGame } = this;
+    const game = hostGame || playerGame;
+    if (playerGame) {
+      this.clock = new ServerClock((roundTrip, signal) => {
+        return this.games.clock(game.pin, game.playerKey, roundTrip, signal);
+      });
+      this.clock.start();
+    }
+
+    this.updates = new LiveUpdates({
+      openStream: signal => this.games.openStream(game.pin, {
+        hostToken: hostGame?.token,
+        playerKey: playerGame?.playerKey,
+        signal
+      }),
+      fetchState: () => this.games.getState(game.pin, {
+        hostToken: hostGame?.token,
+        playerKey: playerGame?.playerKey,
+        known: game.state
+      }),
+      onState: state => this.receiveState(game, state),
+      onEnded: error => this.handleEnded(game, error),
+      onConnection: isOnline => this.onConnection(isOnline),
+      onWake: () => this.clock?.restart()
+    });
+    this.updates.start();
   }
 
-  stopPolling() {
-    window.clearInterval(this.pollTimer);
-    this.pollTimer = null;
+  stopUpdates() {
+    this.updates?.stop();
+    this.clock?.stop();
+    this.updates = null;
+    this.clock = null;
+    this.liveRound = null;
   }
 
-  async poll() {
-    const pin = this.hostGame?.pin || this.playerGame?.pin;
-    if (!pin) {
+  receiveState(game, state) {
+    if (game !== this.hostGame && game !== this.playerGame) {
+      return;
+    }
+    if (!this.mergeState(game, state)) {
       return;
     }
 
-    try {
-      const state = await this.games.getState(pin, this.hostGame?.token);
-      if (this.hostGame && state.updatedAt !== this.hostGame.state.updatedAt) {
-        this.hostGame.state = state;
-        this.onHostState(state, 'poll');
-        return;
-      }
+    if (game === this.hostGame) {
+      this.onHostState(game.state, 'update');
+    } else if (!this.findPerson(game.state, game.playerId)) {
+      this.handleEnded(game, new Error('Removed'), 'removed');
+    } else {
+      this.onPlayerState(game.state);
+    }
+  }
 
-      if (this.playerGame && state.updatedAt !== this.playerGame.lastUpdate) {
-        this.playerGame.state = state;
-        this.playerGame.lastUpdate = state.updatedAt;
-        this.onPlayerState(state);
-      }
-    } catch (error) {
-      if (this.playerGame && error.status === 404) {
-        this.leavePlayerGame();
-        this.onUnavailable(error);
-      }
+  // Updates can arrive out of order. Keep the newest state and the newest board.
+  mergeState(game, state) {
+    const isNewer = state.updatedAt > game.state.updatedAt;
+    const hasNewBoard = Boolean(state.board) && state.updatedAt > game.boardUpdatedAt;
+    if (!isNewer && !hasNewBoard) {
+      return false;
+    }
+
+    const board = hasNewBoard ? state.board : game.state.board;
+    const boardVersion = hasNewBoard ? state.boardVersion : game.state.boardVersion;
+    game.state = { ...(isNewer ? state : game.state), board, boardVersion };
+    if (hasNewBoard) {
+      game.boardUpdatedAt = state.updatedAt;
+    }
+    return true;
+  }
+
+  handleEnded(game, error, reason = 'player') {
+    if (game === this.hostGame) {
+      this.hostGame = null;
+      this.clearHostSession();
+      this.stopUpdates();
+      this.onUnavailable(error, 'host');
+    } else if (game === this.playerGame) {
+      this.leavePlayerGame();
+      this.onUnavailable(error, reason);
     }
   }
 }

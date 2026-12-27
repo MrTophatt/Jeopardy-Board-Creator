@@ -15,6 +15,10 @@ function emptyClue() {
   };
 }
 
+// Larger boards from before keep what they have.
+const MAX_CATEGORIES = 11;
+const MAX_ROWS = 10;
+
 class Board {
   constructor(data = {}) {
     const points = Array.isArray(data.points) && data.points.length
@@ -55,13 +59,38 @@ class Board {
     return new Board(data);
   }
 
+  get canAddCategory() {
+    return this.categories.length < MAX_CATEGORIES;
+  }
+
+  get canAddRow() {
+    return this.points.length < MAX_ROWS;
+  }
+
   addCategory() {
+    if (!this.canAddCategory) return;
     this.categories.push(this.normalizeCategory({}));
   }
 
+  insertCategory(index) {
+    if (!this.canAddCategory) return;
+    this.addCategory();
+    this.moveCategory(this.categories.length - 1, index);
+  }
+
+  // The points stay in order, so the rows below a new row move on to the next value.
+  insertRow(index) {
+    if (!this.canAddRow) return;
+    this.addRow();
+    this.moveRowContents(this.points.length - 1, index);
+  }
+
+  // Continue in the same steps: 200, 400 is followed by 600.
   addRow() {
+    if (!this.canAddRow) return;
     const lastValue = this.points[this.points.length - 1] || 0;
-    this.points.push(lastValue + 100);
+    const step = lastValue - (this.points[this.points.length - 2] ?? NaN);
+    this.points.push(lastValue + (step > 0 ? step : 100));
     this.rowIds.push(createId());
     this.categories.forEach(category => category.clues.push(emptyClue()));
   }
@@ -178,4 +207,4 @@ class Board {
   }
 }
 
-export { Board };
+export { Board, MAX_CATEGORIES, MAX_ROWS };

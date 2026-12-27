@@ -1,0 +1,99 @@
+/* Every button on the site. There are two kinds:
+     btn-primary    blue, for the main action. Use one per group.
+     btn-secondary  white, for everything else.
+   btn-danger and btn-success are white buttons with red or green text.
+   They all have the same shape and border, and go one step darker under the pointer. */
+:root {
+  --button-text: #2b3350;
+  --button-line: #c3c9da;
+  --button-hover: #e3e8f6;
+  --button-main: #0d6efd;
+  --button-main-line: #0d6efd;
+  --button-main-hover: #0a58ca;
+  --button-size: 40px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --button-size: 44px;
+  }
+}
+
+.btn,
+.editor-toolbar .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: auto;
+  min-width: 0;
+  min-height: var(--button-size);
+  margin: 0;
+  border: 1px solid var(--button-line);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color .12s ease;
+}
+
+.btn > .bi {
+  margin: 0 !important;
+  line-height: 1;
+}
+
+.btn:is(.btn-secondary, .btn-danger, .btn-success),
+.btn:is(.btn-secondary, .btn-danger, .btn-success):is(:hover, :active, :focus-visible, .show, :disabled) {
+  border-color: var(--button-line);
+  background: #fff;
+  color: var(--button-text);
+  box-shadow: none;
+}
+
+.btn.btn-danger:not(#never) {
+  color: #b3192e;
+}
+
+.btn.btn-success:not(#never) {
+  color: #11703d;
+}
+
+.btn.btn-primary,
+.btn.btn-primary:is(:hover, :active, :focus-visible, .show, :disabled) {
+  border-color: var(--button-main-line);
+  background: var(--button-main);
+  color: #fff;
+  box-shadow: none;
+}
+
+.btn:is(.btn-secondary, .btn-danger, .btn-success):is(:active, .show):not(:disabled) {
+  background: var(--button-hover);
+}
+
+.btn.btn-primary:is(:active, .show):not(:disabled) {
+  background: var(--button-main-hover);
+}
+
+/* Touch screens keep "hover" on after a tap, so only a real pointer gets it. */
+@media (hover: hover) {
+  .btn:is(.btn-secondary, .btn-danger, .btn-success):hover:not(:disabled) {
+    background: var(--button-hover);
+  }
+
+  .btn.btn-primary:hover:not(:disabled) {
+    background: var(--button-main-hover);
+  }
+}
+
+.btn:disabled:not(.player-buzz-button) {
+  opacity: .5;
+}
+
+.access-button,
+.editor-toolbar .access-button {
+  flex: 0 0 auto;
+  width: var(--button-size);
+  padding: 0;
+  font-size: 20px;
+}

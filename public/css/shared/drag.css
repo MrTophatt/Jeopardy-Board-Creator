@@ -1,0 +1,28 @@
+/* Dragging boards, folders and tabs. */
+.drag-ghost {
+  position: fixed !important;
+  z-index: 1070;
+  margin: 0 !important;
+  max-width: none !important;
+  opacity: .95;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 22px #0f194066);
+}
+
+/* Shows where the item will land. */
+.drag-landing {
+  outline: 3px dashed #3045bd;
+  outline-offset: -1px;
+  opacity: .45;
+}
+
+.is-drag-source {
+  display: none !important;
+}
+
+html.is-dragging-item,
+html.is-dragging-item * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}

@@ -1,27 +1,50 @@
 <div class="editor-screen d-none" id="editor-screen">
   <%- include('editor-toolbar') %>
-  <button class="btn btn-light align-items-center gap-2 shadow-sm fw-semibold preview-exit-button" id="exit-preview" type="button">
-    <i class="bi bi-x-lg" aria-hidden="true"></i><span>Exit preview</span>
-  </button>
+  <!-- The top corner of every game screen and of the preview. -->
+  <div class="screen-corner">
+    <button class="btn btn-secondary preview-exit-button" id="exit-preview" type="button"><i class="bi bi-x-lg" aria-hidden="true"></i><span>Exit preview</span></button>
+    <button class="btn btn-secondary advance-button d-none" type="button" data-advance></button>
+    <button class="btn btn-secondary d-none" id="live-leave-game" type="button" data-leave-game><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Leave</span></button>
+    <%- include('accessibility-button') %>
+  </div>
+  <div class="visually-hidden sr-announcer" aria-live="assertive"></div>
+  <%- include('show-stage') %>
 
   <main class="board-workspace" id="board-workspace">
+    <div class="board-done d-none" id="board-done"><div>
+      <h2>Every tile has been played</h2>
+      <button class="btn btn-primary" type="button" data-advance></button>
+    </div></div>
     <div class="board-display-title-wrap d-none">
       <h1 class="board-display-title" id="board-display-title"></h1>
     </div>
-    <div class="board-viewport">
-      <div class="game-board-grid" id="game-board" aria-label="Jeopardy board"></div>
+    <!-- The board scrolls inside the frame. The editing controls stay in the margin around it. -->
+    <div class="board-frame">
+      <div class="board-viewport" tabindex="0" role="region" aria-label="Game board, scroll to explore categories and points">
+        <div class="game-board-grid" id="game-board" aria-label="Jeopardy board"></div>
+      </div>
     </div>
+    <div class="live-scoreboard-slot" id="live-scoreboard-slot">
     <section class="live-scoreboard d-none" id="live-scoreboard" aria-label="Live game scores" aria-live="polite">
       <div class="live-scoreboard-heading">
         <h2>Players</h2>
         <span class="live-scoreboard-status" id="live-scoreboard-status"></span>
       </div>
-      <div class="live-scoreboard-list" id="live-scoreboard-list"></div>
+      <ol class="live-scoreboard-list" id="live-scoreboard-list" role="list" aria-label="Players and points"></ol>
     </section>
-      <div class="live-bar d-none d-flex align-items-center gap-2" id="live-bar">
-      <span class="d-flex align-items-center gap-1"><i class="bi bi-broadcast-pin" aria-hidden="true"></i> <span id="live-label">Live game</span></span>
-      <button class="btn btn-link btn-sm" id="open-host-controls">PIN <strong id="live-pin">------</strong></button>
-      <button class="btn btn-link btn-sm d-none" id="live-leave-game" type="button">Leave</button>
+    </div>
+    <div class="live-bar d-none d-flex align-items-center gap-2" id="live-bar">
+      <span class="live-session-label d-flex align-items-center gap-1"><i class="bi bi-broadcast-pin" aria-hidden="true"></i> <span id="live-label">Live game</span></span>
+      <span class="live-player-summary" id="live-player-summary">
+        <span class="live-player-name" id="live-player-name"></span>
+        <strong class="live-player-points" id="live-player-points"></strong>
+      </span>
+      <button class="btn btn-secondary live-scores-button" id="open-live-scores" type="button" aria-label="View scores" title="View scores" aria-haspopup="dialog" aria-controls="scores-modal">
+        <i class="bi bi-trophy" aria-hidden="true"></i>
+        <span class="visually-hidden">Scores</span>
+      </button>
+      <a class="btn btn-secondary present-button d-none" data-present target="jeopardy-presentation" aria-label="Open the presentation tab" title="Open the presentation tab"><i class="bi bi-easel" aria-hidden="true"></i></a>
+      <button class="btn btn-secondary" id="open-host-controls" type="button">PIN <strong id="live-pin">------</strong></button>
     </div>
   </main>
 </div>

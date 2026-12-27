@@ -5,15 +5,21 @@
   "description": "A board-first Jeopardy editor with markdown clues and live games",
   "scripts": {
     "start": "node server.js",
-    "tunnel:quick": "cloudflared tunnel --url http://localhost:3001"
+    "dev": "HOST=127.0.0.1 PORT=3005 node --watch-path=server --watch-path=server.js server.js",
+    "site:start": "docker compose up --detach --build",
+    "site:logs": "docker compose logs --tail 100 site door",
+    "site:stop": "docker compose down",
+    "games": "docker compose exec site node scripts/games.js"
   },
   "dependencies": {
+    "@zxing/browser": "^0.1.5",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.2",
     "dompurify": "^3.4.17",
     "easymde": "^2.21.0",
     "ejs": "^7.0.1",
     "express": "^5.3.0",
-    "marked": "^18.1.1"
+    "marked": "^18.1.1",
+    "qrcode": "^1.5.4"
   }
 }

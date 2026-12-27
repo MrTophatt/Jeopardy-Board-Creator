@@ -1,0 +1,272 @@
+/* The audience's screen. Everything fits the window at any size, so nothing ever scrolls. */
+body.presentation {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--page-blue);
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.presentation.is-pointer-resting {
+  cursor: none;
+}
+
+.presentation [hidden] {
+  display: none !important;
+}
+
+.present-main {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+}
+
+/* The board */
+.game-board-grid.present-board {
+  --points-size: min(76cqw / var(--category-count) / (var(--digits) * .66), 46cqh / (var(--row-count) + 1));
+  position: absolute;
+  inset: clamp(6px, 1.6vmin, 20px);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: repeat(var(--category-count), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.15fr) repeat(var(--row-count), minmax(0, 1fr));
+}
+
+.present-board > .category-header {
+  position: static;
+  justify-content: center;
+  overflow: hidden;
+  padding: .3em .5em;
+}
+
+.game-board-grid.present-board .category-name {
+  display: block;
+  padding: 0;
+  font-size: var(--name-size, 16px);
+  line-height: 1.12;
+  white-space: normal;
+}
+
+.present-board.breaks-words .category-name {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.present-board > .clue-tile {
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+}
+
+.game-board-grid.present-board .clue-tile .clue-points {
+  font-size: var(--points-size);
+  text-shadow: .06em .06em 0 #0b1147;
+}
+
+/* Clues, Daily Doubles and the other full screens */
+.present-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2vmin 3vw;
+  background: radial-gradient(circle at 50% 40%, #3a4bc4, #1b2467 80%);
+  text-align: center;
+}
+
+.present-scene .clue-panel {
+  padding: 3vh 5vw;
+}
+
+.present-scene .clue-fit {
+  max-width: none;
+}
+
+.present-scene .clue-rich-text {
+  --image-max-height: 58vh;
+}
+
+.present-scene .media-embed :is(video, iframe) {
+  width: min(100%, 104vh);
+  max-height: 62vh;
+}
+
+.play-question.is-covered {
+  visibility: hidden;
+}
+
+.present-scene .show-title,
+.present-scene .category-card h1 {
+  font-size: min(10vw, 17vh);
+}
+
+.present-scene .category-card {
+  width: min(88vw, 1500px);
+  height: 68%;
+  min-height: 0;
+}
+
+.present-scene .present-ended {
+  font-size: min(6vw, 10vh);
+}
+
+.present-scene .show-kicker {
+  margin: 0;
+  font-size: min(5vw, 7vh);
+}
+
+.present-big-pin {
+  margin: 0;
+  color: var(--gold);
+  font-size: min(16vw, 34vh);
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1.1;
+}
+
+.daily-double-status {
+  min-height: 1.4em;
+  margin-top: 3vh;
+  font-size: min(4vw, 7vh);
+  font-weight: 600;
+}
+
+.present-scene .final-scores {
+  width: min(900px, 94%);
+  margin: 0;
+}
+
+.present-scene .final-scores li {
+  margin-bottom: 1vh;
+  padding: 1.1vh 2vw;
+  font-size: min(3.6vw, 5.4vh);
+}
+
+/* Up to 30 players in columns of ten. */
+.present-scene .final-scores.is-long {
+  display: grid;
+  grid-template-rows: repeat(10, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1vh 1.4vw;
+  width: 100%;
+}
+
+.present-scene .final-scores.is-long li {
+  margin: 0;
+  padding: .9vh 1.2vw;
+  font-size: min(2.1vw, 4.2vh);
+}
+
+.is-long .final-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.present-enter {
+  animation: show-enter .55s cubic-bezier(.2, .9, .3, 1.1) backwards;
+}
+
+/* Players, points and the PIN */
+.present-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 1vw;
+  border-top: 3px solid #000;
+  padding: clamp(5px, 1.2vmin, 14px) clamp(6px, 1.6vmin, 20px);
+  background: #18205c;
+}
+
+.present-players {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, min(24vw, 420px)));
+  justify-content: center;
+  gap: .8vmin;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.present-players li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border-radius: 8px;
+  padding: .6vmin 1vmin;
+  background: var(--board-blue);
+  font-size: clamp(14px, 3.1vmin, 34px);
+  line-height: 1.2;
+}
+
+.present-players.is-crowded li {
+  font-size: clamp(12px, 2.3vmin, 24px);
+}
+
+.present-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.present-players strong {
+  color: var(--gold);
+  font-size: 1.25em;
+}
+
+.present-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin-left: auto;
+  border-radius: 8px;
+  padding: .8vmin 2vmin;
+  background: #fff;
+  color: #1b2467;
+  font-size: clamp(12px, 2.2vmin, 24px);
+  line-height: 1.2;
+}
+
+.present-pin strong {
+  font-size: 1.7em;
+  letter-spacing: .06em;
+}
+
+/* A window that is taller than wide: the PIN goes below the players, who take more rows. */
+@media (max-aspect-ratio: 1/1) {
+  .present-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .present-players {
+    grid-template-columns: repeat(auto-fit, minmax(max(84px, 22vw), 1fr));
+  }
+
+  .present-pin {
+    flex-direction: row;
+    align-self: stretch;
+    gap: 10px;
+    margin: 0;
+  }
+}

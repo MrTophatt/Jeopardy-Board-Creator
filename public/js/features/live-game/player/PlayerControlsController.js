@@ -1,6 +1,5 @@
 import { Board } from '../../board-editor/models/Board.js';
 import { GamePin } from '../services/GamePin.js';
-import { categoryIdFrom, rowIndexFrom } from '../../../shared/clueIds.js';
 
 // Handle joining, buzzing, and leaving.
 class PlayerControlsController {
@@ -17,7 +16,6 @@ class PlayerControlsController {
 
     document.querySelector('#join-error').textContent = '';
     document.querySelector('#join-pin').value = GamePin.fromPath(window.location.pathname) || '';
-    document.querySelector('#join-name').value = '';
     app.joinModal.show();
   }
 
@@ -33,7 +31,7 @@ class PlayerControlsController {
     const pin = GamePin.normalize(document.querySelector('#join-pin').value);
     const name = document.querySelector('#join-name').value.trim();
 
-    try {
+    await app.joinForm.run(async () => {
       const result = await app.sessions.joinGame(pin, name);
       app.setGameUrl(pin);
       app.board = Board.fromJSON(result.state.board);
@@ -44,9 +42,7 @@ class PlayerControlsController {
       }, { once: true });
       app.joinModal.hide();
       app.renderBoard();
-    } catch (error) {
-      document.querySelector('#join-error').textContent = error.message;
-    }
+    });
   }
 
   showPlayerLobby(announce = true) {
@@ -54,43 +50,64 @@ class PlayerControlsController {
     app.showEditorScreen();
     document.querySelector('#live-bar').classList.remove('d-none');
     document.querySelector('#live-pin').textContent = app.playerGame.pin;
-    document.querySelector('#live-label').textContent = `Joined as ${app.playerGame.name}`;
     document.querySelector('#open-host-controls').classList.add('d-none');
     document.querySelector('#live-leave-game').classList.remove('d-none');
     app.setPlayerMode(true);
     app.updatePlayerScore(app.playerGame.state);
-    if (announce) {
-      app.showToast(`Joined as ${app.playerGame.name}.`);
+    app.showStage.update(app.playerGame.state);
+    if (announce && app.playerGame.state.phase !== 'lobby') {
+      app.showToast(app.isSpectator ? `You are watching as ${app.playerGame.name}.` : `Joined as ${app.playerGame.name}.`);
     }
   }
 
-  async buzzIn() {
+  async buzzIn(pressedAt) {
     const app = this.app;
-    if (!app.playerGame) {
+    const button = document.querySelector('#buzz-in-button');
+    if (!app.playerGame || !button || button.disabled) {
       return;
     }
 
-    try {
-      const state = await app.sessions.buzz();
-      if (!state) {
-        return;
-      }
+    // Show the press right away; the position follows once everyone had a fair chance.
+    const press = {};
+    this.buzzPress = press;
+    this.awaitingPosition = true;
+    app.updatePlayerBuzzControls(app.playerGame.state);
 
-      const order = state.buzzOrder || [];
-      const position = order.indexOf(app.playerGame.playerId);
-      app.updatePlayerBuzzControls(state);
-      app.showToast(position === 0
-        ? 'You buzzed in first.'
-        : `You are number ${position + 1} in the buzz order.`);
+    try {
+      await app.sessions.buzz(pressedAt);
     } catch (error) {
+      this.awaitingPosition = false;
       app.showToast(error.message);
+    } finally {
+      if (this.buzzPress === press) {
+        this.buzzPress = null;
+      }
+      if (app.playerGame) {
+        app.updatePlayerBuzzControls(app.playerGame.state);
+      }
     }
   }
 
-  handleUnavailableGame() {
+  announceBuzzPosition(position) {
+    if (!this.awaitingPosition || position === -1) {
+      return;
+    }
+
+    this.awaitingPosition = false;
+    this.app.showToast(position === 0
+      ? 'You buzzed in first.'
+      : `You are number ${position + 1} in the buzz order.`);
+  }
+
+  handleUnavailableGame(role) {
     const app = this.app;
-    app.showToast('This game is no longer available.');
-    app.leaveGame();
+    app.showToast({
+      host: 'This game is no longer running. Host the board again to continue.',
+      removed: 'The host removed you from this game.'
+    }[role] || 'This game has ended.');
+    window.setTimeout(() => {
+      window.location.assign(role === 'host' ? '/boards' : '/');
+    }, 2500);
   }
 
   receivePlayerState(state) {
@@ -104,59 +121,62 @@ class PlayerControlsController {
       app.showPlayerLobby(false);
     }
 
-    app.board = Board.fromJSON(state.board);
+    // The buzzer comes before any drawing work, so slower phones are not held back.
+    if (app.activePlayerClueId === state.selected) {
+      app.updatePlayerBuzzControls(state);
+    }
+
+    if (this.boardSource !== state.board) {
+      this.boardSource = state.board;
+      app.board = Board.fromJSON(state.board);
+    }
+    this.updateRole(state);
     app.updatePlayerScore(state);
     app.renderBoard();
+    app.showStage.update(state);
+    if (state.phase !== 'board' && app.currentPlayClue?.mode === 'review') {
+      app.playModal.hide();
+    }
     app.syncPlayerClue(state);
   }
 
-  syncPlayerClue(state) {
+  updateRole(state) {
     const app = this.app;
-    if (!state.selected) {
-      if (app.activePlayerClueId) {
-        app.activePlayerClueId = null;
-        app.playModal.hide();
-      }
-      return;
+    const wasSpectator = this.wasSpectator;
+    this.wasSpectator = app.isSpectator;
+    document.body.classList.toggle('spectator-mode', app.isSpectator);
+    if (wasSpectator !== undefined && wasSpectator !== app.isSpectator) {
+      app.showToast(app.isSpectator ? 'The host made you a spectator.' : 'You are now playing!');
     }
-
-    if (app.activePlayerClueId !== state.selected) {
-      const [categoryId, rowText] = state.selected.split(':');
-      const rowIndex = Number(rowText);
-      const categoryExists = app.board.categories.some(category => category.id === categoryId);
-      if (categoryExists && Number.isInteger(rowIndex)) {
-        app.openPlayerClue(categoryId, rowIndex);
-      }
-      return;
-    }
-
-    app.updatePlayerBuzzControls(state);
-    if (state.revealed) {
-      app.refreshPlayAnswer(categoryIdFrom(state.selected), rowIndexFrom(state.selected));
-    } else {
-      app.setPlayAnswerVisible(false, categoryIdFrom(state.selected), rowIndexFrom(state.selected));
-    }
-  }
-
-  async refreshPlayAnswer(categoryId, rowIndex) {
-    const app = this.app;
-    const answerElement = document.querySelector('#play-answer');
-    const category = app.board.categories.find(item => item.id === categoryId);
-    const clue = category?.clues[rowIndex];
-    if (!answerElement || !clue) {
-      return;
-    }
-
-    const answer = await app.markdown.render(clue.answer || '');
-    answerElement.innerHTML = `<div class="play-answer-label">CORRECT RESPONSE</div>${answer}`;
-    answerElement.classList.remove('d-none');
   }
 
   updatePlayerScore(state) {
     const app = this.app;
+    if (app.isSpectator) {
+      document.querySelector('#live-label').textContent = `Watching as ${app.playerGame.name}`;
+      document.querySelector('#live-player-name').textContent = app.playerGame.name;
+      document.querySelector('#live-player-points').textContent = 'Spectator';
+      return;
+    }
     const player = state.players?.find(item => item.id === app.playerGame?.playerId);
     if (player) {
       document.querySelector('#live-label').textContent = `Joined as ${app.playerGame.name} · ${player.score} pts`;
+      document.querySelector('#live-player-name').textContent = app.playerGame.name;
+      document.querySelector('#live-player-points').textContent = `${player.score} pts`;
+    }
+  }
+
+  async requestLeaveGame() {
+    const app = this.app;
+    if (!app.playerGame || !window.confirm('Leave this game? You will lose your score.')) return;
+
+    const buttons = document.querySelectorAll('[data-leave-game]');
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      await this.leaveGame();
+    } catch (error) {
+      buttons.forEach(button => { button.disabled = false; });
+      app.showToast(error.message || 'Could not leave the game. Please try again.');
     }
   }
 

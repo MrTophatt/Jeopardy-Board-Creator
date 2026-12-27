@@ -15,9 +15,12 @@ class BoardEditorController {
       app.history.record(app.board.toJSON());
     }
 
-    app.saveBoard();
+    const isSaved = app.saveBoard();
+    if (options.message && isSaved) {
+      app.showToast(options.message);
+    }
     if (shouldRender) {
-      app.renderBoard({ animateLayout: options.animateLayout !== false });
+      app.renderBoard({ animateLayout: options.animateLayout !== false, savedClueId: options.savedClueId });
     }
     app.updateHistoryControls();
     app.scheduleBoardPublish();
@@ -102,6 +105,7 @@ class BoardEditorController {
 
     app.board.addRow();
     app.handleBoardChange(true);
+    app.boardView.scrollToEnd('row');
   }
 
 
@@ -113,6 +117,7 @@ class BoardEditorController {
 
     app.board.addCategory();
     app.handleBoardChange(true);
+    app.boardView.scrollToEnd('column');
   }
 
 
@@ -141,8 +146,10 @@ class BoardEditorController {
 
     try {
       app.activeBoardId = app.library.save(app.activeBoardId, app.board.toJSON());
+      return true;
     } catch (error) {
-      app.showToast(error.message || 'Could not save this board.');
+      app.showToast('This board could not be saved. Your browser storage may be full.');
+      return false;
     }
   }
 
@@ -179,7 +186,8 @@ class BoardEditorController {
     }
 
     app.board.setClue(categoryId, rowIndex, clue);
-    app.handleBoardChange(true);
+    const place = `${app.board.getCategory(categoryId).name || 'Clue'} for ${app.board.points[rowIndex]}`;
+    app.handleBoardChange(true, { savedClueId: app.board.clueId(categoryId, rowIndex), message: `Saved: ${place}` });
   }
 
 

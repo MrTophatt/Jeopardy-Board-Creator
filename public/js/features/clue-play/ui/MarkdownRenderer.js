@@ -1,6 +1,12 @@
 import { marked } from '/vendor/marked/marked.esm.js';
 import DOMPurify from '/vendor/dompurify/purify.es.mjs';
+import { applyImageLayout, updateImageAspect } from './ImageLayout.js';
 
+document.addEventListener('load', event => {
+  if (event.target instanceof HTMLImageElement && event.target.classList.contains('clue-image')) updateImageAspect(event.target);
+}, true);
+
+const YOUTUBE_ADDRESS = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^\s<]+$/i;
 const safeMediaUrls = new Set();
 const dataUrlObjects = new Map();
 
@@ -45,7 +51,8 @@ class MarkdownRenderer {
   }
 
   async render(source = '') {
-    let markdown = await this.resolveLocalMedia(String(source));
+    let markdown = String(source);
+    markdown = await this.resolveLocalMedia(markdown);
     markdown = this.embedYoutubeLinks(markdown);
     markdown = markdown.replace(/\{\{(youtube|video|audio):([\s\S]*?)\}\}/g, (_match, type, value) => {
       if (type === 'youtube') {
@@ -68,10 +75,19 @@ class MarkdownRenderer {
     });
 
     const html = marked.parse(markdown, { gfm: true, breaks: true });
-    return DOMPurify.sanitize(html, {
+    const sanitized = DOMPurify.sanitize(html, {
       ADD_TAGS: ['iframe', 'video', 'audio'],
       ADD_ATTR: ['allow', 'allowfullscreen', 'controls']
     });
+    if (!sanitized.trim()) return '';
+    const template = document.createElement('template');
+    template.innerHTML = sanitized;
+    template.content.querySelectorAll('img').forEach(image => applyImageLayout(image));
+    const wrapper = document.createElement('div');
+    wrapper.className = 'clue-rich-text';
+    if (template.content.querySelector('.clue-image-wrap')) wrapper.classList.add('has-wrapped-images');
+    wrapper.append(template.content);
+    return wrapper.outerHTML;
   }
 
   async resolveLocalMedia(markdown) {
@@ -146,10 +162,9 @@ class MarkdownRenderer {
         return line;
       }
 
-      const match = /^\s*(https?:\/\/(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^\s<]+)\s*$/i.exec(line);
-      return match ? `{{youtube:${match[1]}}}` : line;
+      return YOUTUBE_ADDRESS.test(line.trim()) ? `{{youtube:${line.trim()}}}` : line;
     }).join('\n');
   }
 }
 
-export { MarkdownRenderer };
+export { MarkdownRenderer, YOUTUBE_ADDRESS, youtubeId };

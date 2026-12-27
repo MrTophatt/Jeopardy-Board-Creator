@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('../../partials/head', { title: 'Jeopardy Presentation', styles: ['/css/shared/app.css', '/css/features/board/board.css', '/css/features/clue-play/clue-play.css', '/css/features/clue-play/clue-screen.css', '/css/features/live-game/show-stage.css', '/css/features/presentation/presentation.css'] }) %>
+</head>
+<!-- Shown on projectors and in calls: only the board, clue, answer, PIN, players and points. -->
+<body class="presentation" data-page="presentation">
+  <main class="present-main" id="present-main" aria-live="polite">
+    <div class="game-board-grid is-live-game present-board" id="present-board" hidden></div>
+    <div class="present-scene" id="present-scene" hidden></div>
+  </main>
+  <footer class="present-footer" id="present-footer" hidden>
+    <ol class="present-players" id="present-players" aria-label="Players and points"></ol>
+    <div class="present-pin" id="present-pin"><span>PIN</span> <strong></strong></div>
+  </footer>
+  <%- include('../../partials/accessibility-dialog') %>
+  <%- include('../../partials/footer-scripts', { script: '/js/app.js' }) %>
+</body>
+</html>

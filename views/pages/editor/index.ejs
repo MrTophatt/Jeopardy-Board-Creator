@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../../partials/head', { title: 'Jeopardy Maker', styles: ['/css/shared/app.css', '/css/features/board/board.css', '/css/features/board/board-editing.css', '/css/features/clue-play/clue-play.css', '/css/pages/editor/editor-toolbar.css'] }) %>
+  <%- include('../../partials/head', { hasEditor: true, title: 'Jeopardy Maker', styles: ['/css/shared/app.css', '/css/pages/start/start-screen.css', '/css/features/board/board.css', '/css/features/board/board-editing.css', '/css/features/clue-play/clue-play.css', '/css/features/clue-play/clue-editor.css', '/css/features/clue-play/clue-screen.css', '/css/features/live-game/live-game.css', '/css/features/live-game/show-stage.css', '/css/features/live-game/host-panel.css', '/css/shared/drag.css', '/css/pages/editor/editor-toolbar.css'] }) %>
 </head>
 <body data-page="editor">
   <%- include('../../partials/start-screen') %>
@@ -10,7 +10,9 @@
   <%- include('../../partials/play-modal') %>
   <%- include('../../partials/join-modal') %>
   <%- include('../../partials/host-modal') %>
+  <%- include('../../partials/scores-modal') %>
   <%- include('../../partials/toast') %>
-  <%- include('../../partials/footer-scripts', { script: '/js/app.js' }) %>
+  <%- include('../../partials/accessibility-dialog') %>
+  <%- include('../../partials/footer-scripts', { hasEditor: true, script: '/js/app.js' }) %>
 </body>
 </html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <%- include('../../partials/head', { title: 'Terms and privacy · Jeopardy Maker', styles: ['/css/shared/app.css', '/css/pages/start/start-screen.css'] }) %>
+</head>
+<body data-page="legal">
+  <div class="start-screen">
+    <div class="start-top">
+      <header class="container-xl start-nav">
+        <a class="start-brand" href="/"><span aria-hidden="true">J</span>Jeopardy Maker</a>
+        <%- include('../../partials/accessibility-button') %>
+      </header>
+    </div>
+    <main class="container-xl start-main legal-text">
+      <h1>Terms and privacy</h1>
+      <p>In these pages, “the site” means Jeopardy Maker, and “the site operator” means the person in Ontario, Canada who runs it. The site is free and earns no money.</p>
+
+      <section id="privacy">
+        <h2>Privacy policy</h2>
+        <p>Last updated December 26, 2026.</p>
+        <h3>What stays on your device</h3>
+        <p>Your boards, folders, uploaded files and settings are stored by your browser, on your device. The site does not get a copy unless you host a game. Clearing your browser's data deletes them. To keep a board, open it and choose More, then Export board. If you scan a QR code to join, the camera picture is read on your device and is not sent.</p>
+        <h3>What the server receives</h3>
+        <p>When you host a game, the server receives the boards in that game, including their files. When you join one, it receives your nickname, your buzzes, wagers and score, and how fast your connection is, which is used to make the buzzers fair. It also receives a random number that your browser makes for that one game, so the host can block someone. The next game gets a new number. Everyone in the game can see your nickname and score. This information is only used to run the game and protect the site. It is not sold, used for ads, or used to build a profile of you.</p>
+        <h3>How long it is kept</h3>
+        <p>Games are kept in the server's memory. The site does not save them to a database or to files. A game is deleted when the host closes it, when the server restarts, when the host has been gone for about 2 hours, or when nothing has happened in it for about 12 hours.</p>
+        <p>Other people in a game may keep screenshots, recordings or copies of what was shared. The site cannot control or delete those.</p>
+        <h3>Cookies and your IP address</h3>
+        <p>The site sets no cookies and uses no analytics or tracking. To stop abuse, the server counts requests from each IP address in memory and clears the counts within 10 minutes. It does not write IP addresses to its logs. The site is reached through <a href="https://tailscale.com/privacy-policy" target="_blank" rel="noopener">Tailscale</a>, which carries the connection and can also see your IP address.</p>
+        <h3>YouTube and other websites</h3>
+        <p>If a clue contains a YouTube video, your browser loads it from YouTube. Google then receives your IP address and may store data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>. Pictures, sound or video that a board links from another website are loaded from that website in the same way. If you turn on reading aloud, your browser speaks the text, and some browsers use an online service for this.</p>
+        <h3>Contacting us</h3>
+        <p>If you contact the site operator, your username and what you write may be kept for as long as reasonably needed to answer you, settle a complaint or meet a legal duty.</p>
+        <h3>Your choices</h3>
+        <p>You can ask what information the site holds about you, or ask for it to be corrected or deleted, using the contact below. You can also contact the <a href="https://www.priv.gc.ca/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+      </section>
+
+      <section id="terms">
+        <h2>Terms of use</h2>
+        <p>Last updated December 26, 2026.</p>
+        <h3>Using the site</h3>
+        <p>By using the site you agree to these terms. If you do not agree, please do not use it.</p>
+        <h3>Children and schools</h3>
+        <p>If you are under the age of majority where you live, use the site with the permission of a parent or legal guardian, or under school supervision where the law allows it.</p>
+        <p>Use a nickname, not your real name. Do not put home addresses, phone numbers or other sensitive or identifying information into a game.</p>
+        <h3>What you put in your boards</h3>
+        <p>Your boards belong to you, and you are responsible for them. Only add text, pictures, sound and video that you have the right to use. When you host a game, you allow the site to send your boards to the people in that game.</p>
+        <h3>Acceptable use</h3>
+        <p>Do not use the site to:</p>
+        <ul>
+          <li>share illegal, infringing or malicious content</li>
+          <li>harass, threaten or impersonate anyone</li>
+          <li>share another person's private information without permission</li>
+          <li>get into the server or another person's game without permission</li>
+          <li>overload or disrupt the site, or get around its security.</li>
+        </ul>
+        <p>The site operator may restrict access, remove content or end a game that breaks these terms or the law, or to protect the site and the people using it.</p>
+        <h3>Copyright and content reports</h3>
+        <p>If you believe something on the site infringes your copyright or other rights, use the contact below. Say which work or right it is, your interest in it, the game's PIN or address, what is wrong, and the date and time you saw it.</p>
+        <p>Games are temporary, so the content may already be gone when a report arrives. The site operator responds to valid legal notices as the law requires.</p>
+        <h3>Trademarks</h3>
+        <p>JEOPARDY! and related marks are trademarks of their respective owners. This website is an independent, non-commercial fan project inspired by the television game show. It is not affiliated with, sponsored by, endorsed by, or officially licensed by Jeopardy Productions, Inc. or Sony Pictures Television. All rights in third-party trademarks remain with their respective owners.</p>
+        <h3>No guarantee</h3>
+        <p>The site is provided “as is”. It may have mistakes, stop working, or end a game without notice. Keep an export of any board you care about. To the extent the law allows, the site operator is not liable for loss that results from using the site.</p>
+        <h3>Law and changes</h3>
+        <p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there. Nothing in them takes away legal protections that apply where you live and cannot be waived. The terms may change; the date above shows the latest version.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Open an issue on the <a href="https://github.com/MrTophatt/Jeopardy-Board-Creator/issues" target="_blank" rel="noopener">GitHub page</a>. Issues are public, so do not post private details.</p>
+      </section>
+    </main>
+    <%- include('../../partials/site-footer') %>
+  </div>
+  <%- include('../../partials/accessibility-dialog') %>
+  <%- include('../../partials/footer-scripts', { script: '/js/app.js' }) %>
+</body>
+</html>

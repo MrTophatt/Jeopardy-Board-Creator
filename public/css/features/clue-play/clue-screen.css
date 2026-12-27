@@ -1,0 +1,470 @@
+/* Clues fill the screen, and the answer covers the question. */
+.clue-screen {
+  background: var(--board-blue);
+  color: #fff;
+}
+
+#play-modal .modal-dialog {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.clue-screen-header {
+  flex: 0 0 auto;
+  gap: 12px;
+  border-bottom: 3px solid #000;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  background: #1d2768;
+}
+
+.clue-screen-header .modal-title {
+  min-width: 0;
+  color: var(--gold);
+  font-size: calc(clamp(17px, 2vw, 26px) * var(--text-scale, 1));
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.clue-screen-tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#play-modal .clue-leave {
+  display: none;
+}
+
+#play-modal[data-mode="player"] .clue-leave {
+  display: inline-flex;
+}
+
+.clue-screen #play-content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.clue-layout {
+  height: 100%;
+}
+
+.clue-stage {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.clue-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(14px, 3vh, 40px) clamp(16px, 5vw, 90px);
+  background: var(--board-blue);
+  text-align: center;
+}
+
+.clue-fit {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  font-size: calc(32px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.clue-screen .clue-rich-text {
+  --image-max-height: min(50vh, 620px);
+}
+
+.clue-missing {
+  opacity: .8;
+}
+
+.play-answer {
+  z-index: 2;
+  background: #14205e;
+  animation: answer-cover .45s cubic-bezier(.2, .8, .3, 1);
+}
+
+.play-answer .clue-fit {
+  color: var(--gold);
+}
+
+.play-answer-label {
+  flex: 0 0 auto;
+  color: #fff;
+  font-size: calc(clamp(14px, 1.6vw, 20px) * var(--text-scale, 1));
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.clue-stage.is-answered .play-question {
+  visibility: hidden;
+}
+
+@keyframes answer-cover {
+  from { transform: translateY(100%); }
+}
+
+.clue-screen .modal-footer {
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 10px;
+  border-top: 3px solid #000;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+  background: #1d2768;
+}
+
+.clue-screen .modal-footer > * {
+  margin: 0;
+}
+
+.clue-screen .modal-footer .btn {
+  min-height: 48px;
+  padding-inline: 22px;
+  font-size: calc(17px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+.clue-screen .modal-footer .player-buzz-button {
+  width: min(100%, 460px);
+  min-height: clamp(60px, 13vh, 100px);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px #0007;
+  font-size: calc(clamp(24px, 3vw, 34px) * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.player-buzz-button:disabled {
+  border-color: #6f7fd6;
+  background: #35428f;
+  color: #fff;
+  opacity: 1;
+}
+
+.clue-note {
+  color: #fff;
+  font-size: calc(18px * var(--text-scale, 1));
+}
+
+/* Daily Double */
+.wager-panel {
+  justify-content: center;
+  gap: 20px;
+  background: radial-gradient(circle, #3d50d0, #18205f 75%);
+}
+
+.daily-double-title {
+  color: var(--gold);
+  font-size: calc(clamp(46px, 11vw, 150px) * var(--text-scale, 1));
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: .04em .04em 0 #000;
+  text-transform: uppercase;
+}
+
+.daily-double-title.is-entering {
+  animation: daily-double .8s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+@keyframes daily-double {
+  from { opacity: 0; transform: scale(.2) rotate(-14deg); }
+}
+
+.daily-double-status {
+  margin: 0;
+  font-size: calc(clamp(20px, 2.6vw, 34px) * var(--text-scale, 1));
+}
+
+.wager-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: calc(17px * var(--text-scale, 1));
+  font-weight: 600;
+  text-align: left;
+}
+
+.wager-form .form-control,
+.wager-form .btn {
+  min-height: 48px;
+  font-size: calc(18px * var(--text-scale, 1));
+  white-space: nowrap;
+}
+
+/* On the big card everything sits on the centre line, under the title. */
+/* The number field gives way, never the button. */
+.wager-form .btn {
+  flex: 0 0 auto;
+}
+
+.wager-panel .wager-form {
+  width: min(300px, 80vw);
+}
+
+.wager-panel .wager-form label {
+  text-align: center;
+}
+
+.wager-panel .wager-form > div {
+  flex-direction: column;
+}
+
+.wager-panel .wager-form .form-control {
+  text-align: center;
+  font-size: calc(24px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.turn-result {
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+.turn-result.is-right {
+  color: #11703d;
+}
+
+.turn-result.is-wrong {
+  color: #b3192e;
+}
+
+.host-answer-heading small {
+  display: block;
+  color: #56607a;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 400;
+}
+
+/* Host controls beside the clue */
+.host-clue-sidebar {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px;
+  background: #eef1f9;
+  color: #1f2740;
+}
+
+.host-answer,
+.turn-panel {
+  border: 1px solid #ccd3e4;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+}
+
+.host-answer {
+  margin-bottom: 14px;
+}
+
+.host-answer-heading,
+.turn-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: calc(18px * var(--text-scale, 1));
+}
+
+#host-answer-text {
+  max-height: 30vh;
+  overflow-y: auto;
+  margin-top: 8px;
+  font-size: calc(20px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+#host-answer-text .clue-rich-text {
+  --image-max-height: 20vh;
+}
+
+.turn-status {
+  color: #56607a;
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+.turn-status.is-active {
+  color: #11703d;
+}
+
+.turn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.turn-actions .btn {
+  flex: 1 1 auto;
+  min-height: 50px;
+  font-size: calc(17px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+.turn-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn-empty {
+  padding: 14px 4px;
+  color: #56607a;
+  font-size: calc(17px * var(--text-scale, 1));
+}
+
+.turn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  border: 1px solid #d5dbea;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.turn-row.is-first {
+  border: 2px solid #2a3698;
+  background: #edf0ff;
+}
+
+.buzz-order-position {
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 50%;
+  background: #dfe5f7;
+  color: #1d2768;
+  font-size: calc(20px * var(--text-scale, 1));
+  font-weight: 800;
+}
+
+.is-first .buzz-order-position {
+  background: #2a3698;
+  color: #fff;
+}
+
+.turn-player {
+  flex: 1 1 100px;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.clue-player-name {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: calc(21px * var(--text-scale, 1));
+}
+
+.turn-player small {
+  color: #56607a;
+  font-size: calc(15px * var(--text-scale, 1));
+}
+
+.turn-score {
+  display: flex;
+  gap: 6px;
+}
+
+.turn-score .btn {
+  min-width: 68px;
+  min-height: 48px;
+  font-size: calc(17px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.wager-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.wager-players .btn {
+  min-height: 46px;
+  font-size: calc(17px * var(--text-scale, 1));
+}
+
+.wager-hint {
+  margin: 8px 0 0;
+  color: #56607a;
+  font-size: calc(15px * var(--text-scale, 1));
+}
+
+#play-modal[data-mode="host"] .clue-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 34vw, 480px);
+}
+
+@media (max-width: 850px) and (orientation: portrait), (max-width: 575px) {
+  #play-modal[data-mode="host"] .clue-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(150px, 36%) minmax(0, 1fr);
+  }
+
+  .host-clue-sidebar {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 575px) {
+  .clue-leave span {
+    display: none;
+  }
+
+  .clue-screen .modal-footer .btn:not(.player-buzz-button) {
+    flex: 1 1 0;
+    padding-inline: 8px;
+  }
+}
+
+/* Phones held sideways: keep the buzzer controls and the order in view. */
+@media (max-height: 500px) {
+  .host-clue-sidebar {
+    padding: 8px;
+  }
+
+  .host-answer,
+  .turn-panel {
+    padding: 8px 10px;
+  }
+
+  .host-answer {
+    margin-bottom: 8px;
+  }
+
+  #host-answer-text {
+    margin-top: 2px;
+    font-size: calc(16px * var(--text-scale, 1));
+  }
+
+  .turn-actions {
+    flex-wrap: nowrap;
+    margin-top: 6px;
+  }
+
+  .turn-actions .btn {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: calc(14px * var(--text-scale, 1));
+  }
+
+  .turn-list {
+    margin-top: 8px;
+  }
+}

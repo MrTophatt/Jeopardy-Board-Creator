@@ -1,0 +1,314 @@
+/* High contrast: black everywhere, white text and lines, yellow for whatever matters most.
+   Loaded last, and !important throughout, so it wins over each part's own colors.
+   Accessibility.js also switches Bootstrap to its dark theme. */
+html[data-contrast="on"] {
+  --line: #fff;
+  --board-blue: #000;
+  --board-blue-deep: #000;
+  --page-blue: #000;
+  --board-text-muted: #fff;
+  --gold: #ff0;
+  --button-text: #fff;
+  --button-line: #fff;
+  --button-hover: #333;
+  --button-main: #ff0;
+  --button-main-line: #ff0;
+  --button-main-hover: #e6cf00;
+  --bs-body-bg: #000;
+  --bs-body-color: #fff;
+  --bs-heading-color: #fff;
+  --bs-secondary-color: #fff;
+  --bs-border-color: #fff;
+  --bs-border-color-translucent: #fff;
+  --bs-link-color: #ff0;
+  --bs-link-color-rgb: 255, 255, 0;
+  --bs-link-hover-color: #fff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  color-scheme: dark;
+}
+
+/* Pages, bars, windows, cards and panels */
+html[data-contrast="on"] :is(
+  body, .start-screen, .start-top, .start-board,
+  .boards-header, .board-library-card, .folder-panel, .boards-empty-icon,
+  .editor-toolbar, .folder-tab, .live-bar, .live-score-card, .join-address, .pin-card,
+  .modal-content, .modal-header, .modal-footer, .site-dialog, .dropdown-menu, .board-menu, .toast,
+  .clue-editor-content, .clue-toolbar, .insert-panel, .clue-field, .image-bar, .markdown-preview,
+  .clue-screen, .clue-screen-header, .clue-panel, .play-answer, .wager-panel,
+  .host-clue-sidebar, .host-answer, .turn-panel, .turn-row, .host-person,
+  .show-stage, .category-card, .show-people li, .final-scores li, .board-done > div,
+  .present-scene, .present-footer, .present-players li
+) {
+  border-color: var(--line) !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* These had only a pale background or a shadow to set them apart. */
+html[data-contrast="on"] :is(
+  .modal-content, .site-dialog, .dropdown-menu, .board-menu, .toast, .image-bar, .pin-card, .clue-field,
+  .boards-empty-icon, .category-card, .show-people li, .final-scores li, .present-players li,
+  .live-bar, .live-score-card
+) {
+  border: 2px solid var(--line) !important;
+}
+
+html[data-contrast="on"] .scores-modal .live-score-card {
+  border-width: 0 0 1px !important;
+}
+
+html[data-contrast="on"] .start-top {
+  border-bottom: 2px solid var(--line);
+}
+
+/* Text */
+html[data-contrast="on"] :is(
+  .boards-home-link, .boards-heading h1, .board-card-title, .boards-empty, .boards-empty h2,
+  .folder-panel-heading, .folder-panel-heading small, .folder-panel-chevron, .loose-title, .drop-note,
+  .start-hero p, .start-main :is(p, ul), .start-continue, .site-footer, .legal-text ul,
+  .board-title-input, .folder-tabs-name,
+  .live-scoreboard-status, .live-score-name, .live-score-position, .live-player-name, .player-count,
+  .host-share-label, .join-scan-status, .host-panel, .host-panel h3, .host-people-empty, .pin-card span,
+  .host-answer-heading small, .turn-status, .turn-empty, .turn-player small, .wager-hint, .show-kicker,
+  .category-name, .board-display-title, .text-secondary, .form-text,
+  .modal-content small, .site-dialog small,
+  .clue-field .CodeMirror, .clue-field .CodeMirror .cm-quote, .clue-field .CodeMirror .cm-formatting,
+  .clue-field .CodeMirror pre.CodeMirror-placeholder
+) {
+  color: #fff !important;
+}
+
+html[data-contrast="on"] :is(
+  .folder-panel-icon, .boards-empty-icon, .start-features .bi, .start-brand > span, .start-steps li::before,
+  .live-score-total, .live-player-points, .pin-card strong, .host-join-qr figcaption, .present-pin,
+  .present-players strong, .daily-double-switch .bi, .clue-screen-header .modal-title, .play-answer .clue-fit,
+  .site-footer a, .legal-text a, .markdown-preview a, .clue-rich-text a, .clue-field .CodeMirror .cm-link
+),
+html[data-contrast="on"] .start-steps li::before {
+  color: #ff0 !important;
+}
+
+html[data-contrast="on"] :is(.start-brand > span, .present-pin),
+html[data-contrast="on"] .start-steps li::before {
+  border: 2px solid var(--line) !important;
+  background: #000 !important;
+}
+
+html[data-contrast="on"] :is(input, textarea)::placeholder {
+  color: #ccc !important;
+}
+
+html[data-contrast="on"] :is(.turn-status.is-active, .turn-result.is-right) {
+  color: #7dff9b !important;
+}
+
+html[data-contrast="on"] :is(.turn-result.is-wrong, .media-piece-youtube .bi-youtube) {
+  color: #ffb3b3 !important;
+}
+
+/* Buttons and fields */
+html[data-contrast="on"] .btn:is(.btn-secondary, .btn-danger, .btn-success) {
+  border-color: var(--line) !important;
+  background: #000 !important;
+}
+
+html[data-contrast="on"] .btn.btn-danger,
+html[data-contrast="on"] .live-score-kick.btn.btn-danger:not(:hover, :focus-visible, :active) {
+  color: #ffb3b3 !important;
+}
+
+html[data-contrast="on"] .btn.btn-success {
+  color: #7dff9b !important;
+}
+
+html[data-contrast="on"] .btn.btn-primary:not(:disabled),
+html[data-contrast="on"] .btn.btn-primary:not(:disabled) small {
+  color: #000 !important;
+}
+
+html[data-contrast="on"] .btn:is(.btn-secondary, .btn-danger, .btn-success):is(:active, .show) {
+  background: #333 !important;
+}
+
+@media (hover: hover) {
+  html[data-contrast="on"] .btn:is(.btn-secondary, .btn-danger, .btn-success):hover:not(:disabled) {
+    background: #333 !important;
+  }
+}
+
+/* A button that cannot be used gets a dashed line; fading it would make it hard to read. */
+html[data-contrast="on"] .btn:disabled {
+  border-style: dashed !important;
+  border-color: #aaa !important;
+  background: #000 !important;
+  color: #ccc !important;
+  opacity: 1;
+}
+
+html[data-contrast="on"] :is(.form-control, .form-select, .form-check-input, .live-score-input, .board-title-input:focus) {
+  border-color: var(--line) !important;
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html[data-contrast="on"] .form-check-input:checked {
+  border-color: #ff0 !important;
+  background-color: #ff0 !important;
+}
+
+html[data-contrast="on"] .form-switch .form-check-input:checked {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23000'/%3e%3c/svg%3e") !important;
+}
+
+html[data-contrast="on"] .btn-close {
+  opacity: 1;
+}
+
+/* Menus and the chosen one of a group */
+html[data-contrast="on"] .dropdown-item {
+  color: #fff !important;
+}
+
+html[data-contrast="on"] .dropdown-item.text-danger {
+  color: #ffb3b3 !important;
+}
+
+html[data-contrast="on"] .dropdown-item:is(:hover, :focus, :active):not(:disabled) {
+  background: #333 !important;
+}
+
+html[data-contrast="on"] .dropdown-item:disabled {
+  color: #aaa !important;
+}
+
+html[data-contrast="on"] :is(.clue-toolbar, .image-bar) button:not(.dropdown-item) {
+  color: #fff !important;
+}
+
+html[data-contrast="on"] :is(.clue-toolbar, .image-bar) button:not(.dropdown-item):disabled {
+  color: #aaa !important;
+  opacity: 1;
+}
+
+html[data-contrast="on"] .folder-tab:is(.is-current, .is-current:hover),
+html[data-contrast="on"] :is(.clue-toolbar, .image-bar) button:not(.dropdown-item):is([aria-pressed="true"], [aria-expanded="true"], .show),
+html[data-contrast="on"] :is(.buzz-order-position, .final-scores li.is-winner, .media-remove, .image-resize-handle) {
+  border-color: #ff0 !important;
+  background: #ff0 !important;
+  color: #000 !important;
+}
+
+html[data-contrast="on"] .editor-toolbar .folder-tab.is-current * {
+  color: #000 !important;
+}
+
+html[data-contrast="on"] .turn-row.is-first {
+  border: 3px solid #ff0 !important;
+}
+
+/* Boards */
+html[data-contrast="on"] :is(.game-board-grid, .board-preview) {
+  border-color: var(--line) !important;
+  background: var(--line) !important;
+}
+
+html[data-contrast="on"] .game-board-grid.is-editing {
+  background: #000 !important;
+}
+
+html[data-contrast="on"] :is(.board-preview-cell, .category-header, .clue-tile) {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html[data-contrast="on"] .is-live-game > .category-header {
+  box-shadow: 0 0 0 3px var(--line), 0 -1px 0 3px var(--line) !important;
+}
+
+html[data-contrast="on"] :is(.board-preview-points, .is-editing > .clue-tile.is-complete) {
+  color: #ff0 !important;
+}
+
+@media (hover: hover) {
+  html[data-contrast="on"] .clue-tile:not([aria-disabled="true"]):hover {
+    background: #333 !important;
+  }
+}
+
+/* Used tiles stay readable, but plainly quieter than the yellow ones. */
+html[data-contrast="on"] .game-board-grid.is-live-game .clue-tile.is-used .clue-points {
+  color: #999 !important;
+  opacity: 1;
+}
+
+/* Writing a clue */
+html[data-contrast="on"] .clue-pane.is-active .clue-field:focus-within {
+  border-color: #ff0 !important;
+  box-shadow: inset 0 0 0 2px #ff0 !important;
+}
+
+html[data-contrast="on"] :is(.clue-pane.is-dropping, .clue-pane.is-loading) .clue-field::after {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html[data-contrast="on"] :is(.is-code, .cm-comment, .media-piece-youtube > span, .media-piece.is-missing > span) {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+html[data-contrast="on"] .clue-field .CodeMirror-cursor {
+  border-color: #fff !important;
+}
+
+html[data-contrast="on"] .clue-field .CodeMirror-selected {
+  background: #0050c8 !important;
+}
+
+/* Moving things and keyboard focus */
+html[data-contrast="on"] .drag-landing,
+html[data-contrast="on"] :is(.board-item, .folder-panel).is-drop-onto {
+  outline-color: #ff0;
+}
+
+html[data-contrast="on"] .board-item.is-drop-onto::after {
+  background: #000d;
+}
+
+html[data-contrast="on"] :focus-visible:not(.CodeMirror *, .category-name, .point-value) {
+  outline-color: #ff0 !important;
+}
+
+/* Phones only read a QR code that is dark on white. */
+html[data-contrast="on"] .host-join-qr img {
+  background: #fff;
+}
+
+/* Full-screen windows and the host's corner already have an edge of their own. */
+html[data-contrast="on"] :is(.modal-fullscreen .modal-content, .clue-screen, .host-mode .live-bar) {
+  border: 0 !important;
+}
+
+html[data-contrast="on"] .site-dialog::backdrop {
+  background: #000c;
+}
+
+html[data-contrast="on"] :is(.form-control, .form-select, .form-check-input, .live-score-input):focus {
+  border-color: #ff0 !important;
+  box-shadow: 0 0 0 2px #ff0 !important;
+}
+
+html[data-contrast="on"] *::selection {
+  background: #ff0 !important;
+  color: #000 !important;
+}
+
+/* This one says "Buzzed #1" while it is off, so it has to be easy to read. */
+html[data-contrast="on"] .player-buzz-button:disabled {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+html[data-contrast="on"] :is(.board-corner, .clue-rich-text code) {
+  color: #fff !important;
+}

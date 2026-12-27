@@ -1,0 +1,158 @@
+/* Wide host panel: joining, people and settings side by side. */
+.host-panel {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(250px, 1.3fr) minmax(260px, 1.2fr);
+  gap: 26px;
+  color: #252d42;
+}
+
+.host-panel h3 {
+  margin: 0 0 12px;
+  color: #252d42;
+  font-size: calc(18px * var(--text-scale, 1));
+  font-weight: 650;
+}
+
+.host-panel h4 {
+  margin: 18px 0 8px;
+  font-size: calc(16px * var(--text-scale, 1));
+}
+
+.host-panel .pin-card {
+  margin: 0 0 12px;
+}
+
+.host-panel .pin-card span {
+  color: #596273;
+}
+
+.host-panel .host-join-qr {
+  margin-bottom: 10px;
+}
+
+.host-panel .host-share-label {
+  margin: 10px 0 0;
+}
+
+.host-people {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.host-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dde2ed;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.host-person-name {
+  flex: 1 1 80px;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.host-people-empty {
+  color: #596273;
+}
+
+.host-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.host-setting .form-select {
+  width: auto;
+  min-width: 0;
+}
+
+.host-setting-number {
+  width: 84px;
+}
+
+.host-panel small,
+.site-dialog small {
+  display: block;
+  color: #596273;
+  font-size: calc(14px * var(--text-scale, 1));
+}
+
+.host-panel .form-switch {
+  margin-bottom: 12px;
+}
+
+.host-game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Before the game starts the panel is the waiting room, big enough to project. */
+#host-modal.is-lobby .host-panel {
+  align-content: start;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+#host-modal.is-lobby .host-join-qr img {
+  width: min(300px, 100%);
+}
+
+#host-modal.is-lobby .pin-card strong {
+  font-size: calc(clamp(34px, 4vw, 54px) * var(--text-scale, 1));
+}
+
+#host-modal.is-lobby .host-person-name {
+  font-size: calc(18px * var(--text-scale, 1));
+}
+
+@media (max-width: 991px) {
+  .host-panel {
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 1.4fr);
+  }
+
+  .host-panel-settings {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .host-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .host-panel .host-join-qr img {
+    width: 170px;
+  }
+}
+
+#host-modal .access-button {
+  display: none;
+}
+
+#host-modal.is-lobby .access-button {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.host-panel .host-present {
+  margin-top: 10px;
+}
+
+/* Phones have no room for it here; it is also in the panel behind the PIN. */
+@media (max-width: 850px) {
+  .live-bar .present-button {
+    display: none;
+  }
+}

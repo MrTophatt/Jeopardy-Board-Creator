@@ -17,6 +17,14 @@ import { BoardEditorController } from '../board-editor/BoardEditorController.js'
 import { CluePlayController } from '../clue-play/CluePlayController.js';
 import { HostControlsController } from '../live-game/host/HostControlsController.js';
 import { PlayerControlsController } from '../live-game/player/PlayerControlsController.js';
+import { MobileLiveLayoutController } from '../live-game/ui/MobileLiveLayoutController.js';
+import { JoinFormBehavior } from '../live-game/ui/JoinFormBehavior.js';
+import { ShowStageController } from '../live-game/ui/ShowStageController.js';
+import { FolderTabsController } from '../board-editor/FolderTabsController.js';
+import { slideBoard } from '../board-editor/ui/slideBoard.js';
+import { StartScreen } from '../start/StartScreen.js';
+import { ScreenWakeLock } from '../../shared/ui/ScreenWakeLock.js';
+import { JoinQrScannerController } from '../live-game/ui/JoinQrScannerController.js';
 class JeopardyApp {
   constructor() {
     this.storage = new LocalStorageService();
@@ -33,16 +41,18 @@ class JeopardyApp {
     this.sessions = new GameSessionController(this.games, {
       onHostState: (state, action) => this.receiveHostState(state, action),
       onPlayerState: state => this.receivePlayerState(state),
-      onUnavailable: () => this.handleUnavailableGame()
+      onUnavailable: (error, role) => this.handleUnavailableGame(role),
+      onConnection: isOnline => this.showToast(isOnline ? 'Back online.' : 'Connection lost. Reconnecting…')
     });
     this.mediaAssets = new MediaAssetService();
     this.markdown = new MarkdownRenderer(this.mediaAssets);
     this.board = this.loadBoard();
     this.history = new HistoryManager(this.board.toJSON());
+    this.histories = new Map();
     this.localUsed = new Set();
     this.activePlayerClueId = null;
     this.currentPlayClue = null;
-    this.hostAnswerHidden = false;
+    this.hostAnswerHidden = CluePlayController.readHostAnswerHidden();
     this.publishTimer = null;
     this.previewing = false;
 
@@ -57,8 +67,11 @@ class JeopardyApp {
       document.querySelector('#clue-editor-modal'),
       this.markdown,
       this.mediaAssets,
-      (categoryId, rowIndex, clue) => this.saveClue(categoryId, rowIndex, clue),
-      message => this.showToast(message)
+      {
+        onSave: (categoryId, rowIndex, clue) => this.saveClue(categoryId, rowIndex, clue),
+        findNext: (categoryId, rowIndex) => this.nextClue(categoryId, rowIndex),
+        onError: message => this.showToast(message)
+      }
     );
 
     this.boardEditor = new BoardEditorController(this);
@@ -66,6 +79,12 @@ class JeopardyApp {
     this.hostControls = new HostControlsController(this);
     this.playerControls = new PlayerControlsController(this);
     this.createModals();
+    this.showStage = new ShowStageController(this);
+    this.folderTabs = new FolderTabsController(this);
+    this.mobileLive = new MobileLiveLayoutController(this);
+    this.joinScanner = new JoinQrScannerController();
+    this.joinForm = new JoinFormBehavior();
+    this.wakeLock = new ScreenWakeLock();
     this.bindEvents();
     this.render();
     this.initializeGameRoute();
@@ -85,6 +104,12 @@ class JeopardyApp {
 
   get playerGame() {
     return this.sessions.playerGame;
+  }
+
+
+  get isSpectator() {
+    const game = this.playerGame;
+    return Boolean(game && game.state.spectators?.some(person => person.id === game.playerId));
   }
 
 
@@ -111,6 +136,7 @@ class JeopardyApp {
 
       this.board.title = event.target.value;
       this.handleBoardChange(false, { recordHistory: false });
+      this.folderTabs.render();
     });
     document.querySelector('#board-title').addEventListener('change', () => {
       if (!this.isBoardLocked()) {
@@ -136,28 +162,31 @@ class JeopardyApp {
       event.currentTarget.value = GamePin.normalize(event.currentTarget.value);
     });
     document.querySelector('#join-form').addEventListener('submit', event => this.joinGame(event));
-    document.querySelector('#play-content').addEventListener('click', event => {
-      const scoreButton = event.target.closest('[data-score-player]');
-      if (scoreButton) {
-        this.awardCluePoints(scoreButton);
-        return;
-      }
-
-      if (event.target.closest('#toggle-buzzers')) {
-        this.toggleBuzzers();
-      } else if (event.target.closest('#reset-buzzers')) {
-        this.resetBuzzers();
-      }
-    });
     const playModalElement = document.querySelector('#play-modal');
     playModalElement.addEventListener('hide.bs.modal', event => {
-      if (this.playerGame && this.activePlayerClueId) {
+      // A stray key press must not end the clue for everyone.
+      if (this.hostGame?.state.selected || (this.playerGame && this.activePlayerClueId)) {
         event.preventDefault();
       }
     });
+    // Bootstrap ignores show and hide during a fade, so catch up with the game afterwards.
+    playModalElement.addEventListener('shown.bs.modal', () => {
+      if (this.playerGame && !this.activePlayerClueId && this.currentPlayClue?.mode !== 'review') {
+        this.playModal.hide();
+      } else if (this.hostGame && !this.hostGame.state.selected) {
+        this.playModal.hide();
+      }
+    });
     playModalElement.addEventListener('hidden.bs.modal', () => {
-      if (this.hostGame?.state.selected) {
-        this.hostAction('finish-clue');
+      if ((this.playerGame && this.activePlayerClueId) || this.hostGame?.state.selected) {
+        this.playModal.show();
+      }
+    });
+    document.addEventListener('keydown', event => {
+      const isTyping = event.target.closest?.('input, textarea, select, video, audio, dialog, .clue-screen-tools');
+      if (event.code === 'Space' && this.playerGame && this.activePlayerClueId && !isTyping) {
+        event.preventDefault();
+        if (!event.repeat) this.buzzIn(this.cluePlay.pressTime(event));
       }
     });
     document.querySelector('#host-join-url').addEventListener('click', () => this.copyGameLink());
@@ -165,7 +194,9 @@ class JeopardyApp {
     document.querySelector('#end-session').addEventListener('click', () => this.endGame());
     document.querySelector('#reset-board').addEventListener('click', () => this.resetBoard());
     document.querySelector('#reset-points').addEventListener('click', () => this.resetPoints());
-    document.querySelector('#live-leave-game').addEventListener('click', () => this.leaveGame());
+    document.querySelectorAll('[data-leave-game]').forEach(button => {
+      button.addEventListener('click', () => this.playerControls.requestLeaveGame());
+    });
 
     document.querySelector('#import-button').addEventListener('click', () => {
       document.querySelector('#board-file').click();
@@ -179,13 +210,34 @@ class JeopardyApp {
     document.querySelector('#board-title').value = this.board.title;
     this.updateHistoryControls();
     this.updateEditorControls();
-    this.renderBoard();
+    this.renderBoard({ animateLayout: false });
     this.saveBoard();
+  }
+
+
+  // Undo keeps working for a board after visiting another one.
+  switchBoard(boardId, direction) {
+    this.histories.set(this.activeBoardId, this.history);
+    const viewport = document.querySelector('.board-viewport');
+    slideBoard(viewport.closest('.board-frame'), direction, () => {
+      this.activeBoardId = boardId;
+      this.board = Board.fromJSON(this.library.get(boardId).board);
+      this.history = this.histories.get(boardId) || new HistoryManager(this.board.toJSON());
+      this.localUsed.clear();
+      this.render();
+      viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+    });
   }
 
 
   async initializeGameRoute() {
     const query = new URLSearchParams(window.location.search);
+    const folderId = query.get('folder');
+    if (folderId && query.get('host') === '1') {
+      await this.hostFolder(folderId);
+      return;
+    }
+
     const requestedBoardId = query.get('board');
     if (requestedBoardId) {
       const record = this.library.get(requestedBoardId);
@@ -205,15 +257,7 @@ class JeopardyApp {
       this.showEditorScreen();
       this.render();
 
-      if (query.get('host') === '1') {
-        const savedHost = this.sessions.readSession(this.sessions.hostSessionKey);
-        if (savedHost?.pin && savedHost?.token) {
-          const restoredState = await this.sessions.restoreHostGame(savedHost);
-          if (restoredState || this.sessions.restoreTimer) {
-            return;
-          }
-        }
-
+      if (query.get('host') === '1' && !(await this.resumeHosting())) {
         await this.startHosting();
       }
       return;
@@ -242,7 +286,32 @@ class JeopardyApp {
   }
 
 
+  // A reload while hosting returns to the running game instead of starting another.
+  async resumeHosting() {
+    const savedHost = this.sessions.readSession(this.sessions.hostSessionKey);
+    if (!savedHost?.pin || !savedHost?.token) return false;
+    const state = await this.sessions.restoreHostGame(savedHost);
+    if (state) this.showToast('You already have a game running. End it to host another.');
+    return Boolean(state || this.sessions.restoreTimer);
+  }
+
+
+  async hostFolder(folderId) {
+    const records = this.folderTabs.folders.boards(folderId);
+    if (!records.length) {
+      window.location.replace('/boards');
+      return;
+    }
+
+    this.showEditorScreen();
+    if (!(await this.resumeHosting())) {
+      await this.startHosting(records.map(record => Board.fromJSON(record.board).toJSON()));
+    }
+  }
+
+
   showStartScreen() {
+    this.startScreen ||= new StartScreen();
     document.querySelector('#start-screen').classList.remove('d-none');
     document.querySelector('#editor-screen').classList.add('d-none');
   }
@@ -263,7 +332,8 @@ class JeopardyApp {
     this.previewing = false;
     document.querySelector('#preview-board').innerHTML = '<i class="bi bi-eye" aria-hidden="true"></i><span>Preview</span>';
     this.saveBoard();
-    window.location.assign('/boards');
+    const folder = this.folderTabs.folder;
+    window.location.assign(folder ? `/boards?${new URLSearchParams({ folder: folder.id })}` : '/boards');
   }
 
 
@@ -285,13 +355,28 @@ class JeopardyApp {
       ? [...(state.used || [])]
       : [...(state.used || []), ...this.localUsed];
     this.renderLiveScoreboard(state);
-    this.boardView.render(this.board, {
+    this.folderTabs.render();
+    this.mobileLive.update();
+    const board = this.board;
+    const viewState = {
       used,
       readOnly: Boolean(this.playerGame),
+      canReview: this.isSpectator,
       boardLocked: Boolean(this.hostGame),
       liveGame: isLiveSession || isPreviewing,
       previewing: this.previewing
-    }, options);
+    };
+
+    // Rebuilding identical tiles during a live game would swallow taps in progress.
+    if (isLiveSession) {
+      this.wakeLock.enable();
+      const signature = JSON.stringify([viewState, board]);
+      if (signature === this.boardSignature) return;
+      this.boardSignature = signature;
+    } else {
+      this.boardSignature = null;
+    }
+    this.mobileLive.renderBoard(() => this.boardView.render(board, viewState, options));
   }
 
 
@@ -375,36 +460,21 @@ class JeopardyApp {
     return this.boardEditor.importBoard(...args);
   }
 
+  // The clue below, or the first one of the next category.
+  nextClue(categoryId, rowIndex) {
+    const { categories, points } = this.board;
+    const isLast = rowIndex + 1 >= points.length;
+    const column = categories.findIndex(category => category.id === categoryId) + (isLast ? 1 : 0);
+    const row = isLast ? 0 : rowIndex + 1;
+    return categories[column] ? { category: categories[column], rowIndex: row, points: points[row] } : null;
+  }
+
   openClue(...args) {
     return this.cluePlay.openClue(...args);
   }
 
-  openPlayerClue(...args) {
-    return this.cluePlay.openPlayerClue(...args);
-  }
-
   openPlayClue(...args) {
     return this.cluePlay.openPlayClue(...args);
-  }
-
-  clueWithExtraMedia(...args) {
-    return this.cluePlay.clueWithExtraMedia(...args);
-  }
-
-  cluePlayerPanelMarkup(...args) {
-    return this.cluePlay.cluePlayerPanelMarkup(...args);
-  }
-
-  awardCluePoints(...args) {
-    return this.cluePlay.awardCluePoints(...args);
-  }
-
-  toggleBuzzers(...args) {
-    return this.cluePlay.toggleBuzzers(...args);
-  }
-
-  resetBuzzers(...args) {
-    return this.cluePlay.resetBuzzers(...args);
   }
 
   resetBoard(...args) {
@@ -425,10 +495,6 @@ class JeopardyApp {
 
   updatePlayerBuzzControls(...args) {
     return this.cluePlay.updatePlayerBuzzControls(...args);
-  }
-
-  renderPlayActions(...args) {
-    return this.cluePlay.renderPlayActions(...args);
   }
 
   renderLiveScoreboard(...args) {
@@ -496,11 +562,7 @@ class JeopardyApp {
   }
 
   syncPlayerClue(...args) {
-    return this.playerControls.syncPlayerClue(...args);
-  }
-
-  refreshPlayAnswer(...args) {
-    return this.playerControls.refreshPlayAnswer(...args);
+    return this.cluePlay.syncPlayerClue(...args);
   }
 
   updatePlayerScore(...args) {

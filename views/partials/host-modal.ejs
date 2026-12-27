@@ -1,30 +1,69 @@
-<div class="modal fade" id="host-modal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm">
+<div class="modal fade" id="host-modal" tabindex="-1" aria-labelledby="host-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
     <div class="modal-content simple-modal-content">
       <div class="modal-header">
-        <h2 class="modal-title fs-5">Host game</h2>
+        <h2 class="modal-title fs-5" id="host-modal-title">Host game</h2>
+        <%- include('accessibility-button') %>
         <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
-        <p class="host-share-label">Players can join at this address:</p>
-        <button class="btn btn-light join-address d-flex align-items-center justify-content-between gap-2 w-100 text-start" id="host-join-url" type="button" aria-label="Copy game link">
-          <span id="host-join-url-text"></span>
-          <i class="bi bi-copy" aria-hidden="true"></i>
-        </button>
-        <div class="pin-card">
-          <span>GAME PIN</span>
-          <strong id="host-pin">------</strong>
-        </div>
-        <div class="player-count" id="host-player-count">Waiting for players</div>
-        <div class="host-game-actions row row-cols-2 g-2 mx-0" aria-label="Game reset options">
-          <div class="col"><button class="btn btn-outline-secondary btn-sm w-100" id="reset-board" type="button">Reset board</button></div>
-          <div class="col"><button class="btn btn-outline-secondary btn-sm w-100" id="reset-points" type="button">Reset points</button></div>
-        </div>
-        <div class="host-player-list list-group list-group-flush" id="host-player-list"></div>
+      <div class="modal-body host-panel">
+        <section class="host-panel-join" aria-label="How to join">
+          <div class="pin-card">
+            <span>GAME PIN</span>
+            <strong id="host-pin">------</strong>
+          </div>
+          <figure class="host-join-qr" id="host-join-qr" hidden>
+            <img id="host-join-qr-image" width="216" height="216" alt="QR code to join this game">
+            <figcaption>Scan to join or rejoin</figcaption>
+          </figure>
+          <button class="btn btn-secondary join-address d-flex align-items-center justify-content-between gap-2 w-100 text-start" id="host-join-url" type="button" aria-label="Copy game link">
+            <span id="host-join-url-text"></span>
+            <i class="bi bi-copy" aria-hidden="true"></i>
+          </button>
+          <a class="btn btn-secondary w-100 host-present" data-present target="jeopardy-presentation"><i class="bi bi-easel" aria-hidden="true"></i> Open presentation tab</a>
+          <p class="host-share-label">For a projector or a call. It shows the game without your controls or hidden answers.</p>
+          <p class="host-share-label">Anyone who drops out can come back with the same name and keep their score.</p>
+          <p class="host-share-label">By hosting, you accept the <a href="/legal" target="_blank" rel="noopener">terms and privacy</a>.</p>
+        </section>
+        <section class="host-panel-people" aria-labelledby="host-player-count">
+          <h3 class="player-count" id="host-player-count" aria-live="polite">Waiting for players</h3>
+          <div class="host-player-list" id="host-player-list"></div>
+        </section>
+        <section class="host-panel-settings" aria-labelledby="host-settings-title">
+          <h3 id="host-settings-title">Game settings</h3>
+          <form id="host-settings">
+            <div class="host-setting">
+              <label for="setting-daily-doubles">Daily Doubles<small id="daily-double-note"></small></label>
+              <div class="d-flex gap-2">
+                <select class="form-select" id="setting-daily-doubles" name="dailyDoubles">
+                  <option value="board">As placed on the board</option>
+                  <option value="random">Random tiles</option>
+                  <option value="none">None</option>
+                </select>
+                <input class="form-control host-setting-number" type="number" name="dailyDoubleCount" min="1" max="500" step="1" aria-label="Number of random Daily Doubles per board">
+              </div>
+            </div>
+            <div class="host-setting">
+              <label for="setting-player-limit">Player limit<small>Up to 30, so everyone fits on the screen</small></label>
+              <input class="form-control host-setting-number" id="setting-player-limit" type="number" name="playerLimit" min="1" max="30" step="1" required>
+            </div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="setting-spectators" name="allowSpectators"><label class="form-check-label" for="setting-spectators">Allow spectators<small>People who join a full game can watch</small></label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="setting-late" name="lateJoin"><label class="form-check-label" for="setting-late">Late joiners watch<small>Anyone new after the start becomes a spectator</small></label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="setting-intro" name="showIntro"><label class="form-check-label" for="setting-intro">Introduce each board<small>Show the title and categories one by one</small></label></div>
+          </form>
+          <div class="host-game-actions" id="host-game-actions" role="group" aria-label="Game actions">
+            <button class="btn btn-secondary" id="host-finish-game" type="button">Skip to final scores</button>
+            <button class="btn btn-secondary" id="reset-board" type="button">Reset played tiles</button>
+            <button class="btn btn-secondary" id="reset-points" type="button">Reset everyone’s points</button>
+          </div>
+        </section>
       </div>
       <div class="modal-footer justify-content-between">
-        <button class="btn btn-outline-danger btn-sm" id="end-session" type="button">End game</button>
-        <div><button class="btn btn-primary btn-sm" type="button" data-bs-dismiss="modal">Done</button></div>
+        <button class="btn btn-danger" id="end-session" type="button">Close game for everyone</button>
+        <div>
+          <button class="btn btn-primary" id="host-done" type="button" data-bs-dismiss="modal">Back to game</button>
+          <button class="btn btn-primary" id="start-game" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Start game</button>
+        </div>
       </div>
     </div>
   </div>

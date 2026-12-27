@@ -1,0 +1,101 @@
+/* Personal options, set as attributes on the page by Accessibility.js. */
+html[data-text="120"] { --text-scale: 1.2; font-size: 120%; }
+html[data-text="145"] { --text-scale: 1.45; font-size: 145%; }
+
+:focus-visible {
+  outline: 3px solid #ffd35c;
+  outline-offset: 2px;
+}
+
+.boards-page :focus-visible,
+.modal-content :focus-visible,
+.site-dialog :focus-visible,
+.editor-toolbar :focus-visible,
+.start-card :focus-visible {
+  outline-color: #17235f;
+}
+
+.clue-screen-header :focus-visible,
+.clue-screen .modal-footer :focus-visible,
+.clue-stage :focus-visible {
+  outline-color: #fff;
+}
+
+.site-dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  border: 1px solid #c8cfdf;
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff;
+  color: #252d42;
+  box-shadow: 0 20px 60px #0006;
+}
+
+.site-dialog::backdrop {
+  background: #0a0f33aa;
+}
+
+.site-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.site-dialog-header h2 {
+  margin: 0;
+  font-size: calc(21px * var(--text-scale, 1));
+  font-weight: 650;
+}
+
+.site-dialog .form-switch {
+  margin-bottom: 14px;
+}
+
+.site-dialog small {
+  display: block;
+  color: #596273;
+  font-size: calc(14px * var(--text-scale, 1));
+}
+
+.site-dialog-footer {
+  margin-top: 18px;
+  text-align: right;
+}
+
+.shortcut-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortcut-list li {
+  margin-bottom: 8px;
+}
+
+html[data-font="on"] body,
+html[data-font="on"] :is(input, button, select, textarea) {
+  font-family: Verdana, "DejaVu Sans", Tahoma, sans-serif;
+  letter-spacing: .04em;
+  word-spacing: .12em;
+}
+
+html[data-motion="on"] *,
+html[data-motion="on"] *::before,
+html[data-motion="on"] *::after {
+  animation-duration: .01ms !important;
+  animation-delay: 0s !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+}

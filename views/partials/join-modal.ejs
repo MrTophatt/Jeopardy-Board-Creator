@@ -1,17 +1,28 @@
-<div class="modal fade" id="join-modal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="join-modal" tabindex="-1" aria-labelledby="join-modal-title" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content simple-modal-content">
       <form id="join-form">
         <div class="modal-header">
-          <h2 class="modal-title fs-5">Join game</h2>
-          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h2 class="modal-title fs-5 me-auto" id="join-modal-title">Join game</h2>
+          <%- include('accessibility-button') %>
+          <button class="btn-close ms-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
+          <button class="btn btn-secondary w-100 join-scan-button" id="join-scan-button" type="button" aria-controls="join-scan-panel" aria-expanded="false" hidden>
+            <i class="bi bi-qr-code-scan" aria-hidden="true"></i> Scan QR code
+          </button>
+          <div class="join-scan-panel" id="join-scan-panel" hidden>
+            <video id="join-scan-video" autoplay muted playsinline aria-label="Camera preview for scanning a game QR code"></video>
+            <button class="btn btn-secondary w-100 mt-2" id="join-scan-stop" type="button">Stop scanning</button>
+          </div>
+          <p class="join-scan-status" id="join-scan-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <label class="form-label" for="join-pin">Game PIN</label>
           <input class="form-control mb-3" id="join-pin" type="text" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" maxlength="6" pattern="[A-Za-z0-9]{6}" spellcheck="false" required>
-          <label class="form-label" for="join-name">Your name</label>
-          <input class="form-control" id="join-name" maxlength="24" required>
-          <div class="form-text text-danger mt-2" id="join-error"></div>
+          <label class="form-label" for="join-name">Nickname</label>
+          <input class="form-control" id="join-name" maxlength="24" autocomplete="off" aria-describedby="join-name-help" required>
+          <div class="form-text" id="join-name-help">Use a nickname, not your real name. Everyone in the game can see it, and your score.</div>
+          <div class="form-text text-danger mt-2" id="join-error" role="alert"></div>
+          <p class="form-text mb-0">By joining, you agree to the <a href="/legal#terms" target="_blank" rel="noopener">terms of use</a>. The <a href="/legal#privacy" target="_blank" rel="noopener">privacy policy</a> says what happens to game data.</p>
         </div>
         <div class="modal-footer">
           <button class="btn btn-primary" type="submit">Join</button>

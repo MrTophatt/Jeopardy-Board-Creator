@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   overflow: visible;
-  margin: 14px 86px 0 0;
+  margin: 14px var(--bar-space, 86px) 0;
   padding: 0;
 }
 
@@ -18,7 +18,7 @@
 
 .live-scoreboard-heading h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--text-scale, 1));
   font-weight: 700;
 }
 
@@ -26,7 +26,7 @@
   display: block;
   margin-top: 4px;
   color: #c1ccff;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 
 .live-scoreboard.is-empty .live-scoreboard-heading {
@@ -34,6 +34,9 @@
 }
 
 .live-scoreboard-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(var(--player-count, 1), minmax(160px, 1fr));
@@ -66,7 +69,7 @@
 .live-score-name {
   overflow: hidden;
   color: #252a35;
-  font-size: 24px;
+  font-size: calc(24px * var(--text-scale, 1));
   font-weight: 650;
   line-height: 1.35;
   padding-bottom: 2px;
@@ -76,7 +79,7 @@
 
 .live-score-total {
   color: #293780;
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -95,7 +98,7 @@ body.host-mode .board-workspace {
 }
 
 body.player-mode .live-bar {
-  z-index: 1080;
+  z-index: 3;
 }
 
 .live-score-input {
@@ -103,7 +106,7 @@ body.player-mode .live-bar {
   min-width: 0;
   min-height: 30px;
   padding: 4px 7px;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 
 .live-score-editor .btn {
@@ -111,12 +114,12 @@ body.player-mode .live-bar {
   flex: 0 0 38px;
   min-height: 30px;
   padding: 3px 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   white-space: nowrap;
 }
 
 .live-score-editor .btn i {
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 
 .live-bar {
@@ -129,13 +132,7 @@ body.player-mode .live-bar {
   padding: 5px 8px 5px 12px;
   background: #fff;
   color: #3e724d;
-  font-size: 11px;
-}
-
-.live-bar .btn-link {
-  padding: 3px 6px;
-  color: #3a5fae;
-  text-decoration: none;
+  font-size: calc(11px * var(--text-scale, 1));
 }
 
 .join-address {
@@ -146,7 +143,7 @@ body.player-mode .live-bar {
   background: #f7f8fa;
   color: #505562;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
   line-height: 1.45;
 }
 
@@ -157,7 +154,7 @@ body.player-mode .live-bar {
 
 .join-address i {
   flex: 0 0 auto;
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale, 1));
 }
 
 .join-address:hover,
@@ -174,10 +171,32 @@ body.player-mode .live-bar {
   outline-offset: 1px;
 }
 
+.host-join-qr {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.host-join-qr img {
+  display: block;
+  width: 216px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.host-join-qr figcaption {
+  margin-top: 4px;
+  color: #283979;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
 .host-share-label {
   margin: 0 0 8px;
   color: #696f7a;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 
 .pin-card {
@@ -193,20 +212,20 @@ body.player-mode .live-bar {
 
 .pin-card span {
   color: #7b8291;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   letter-spacing: .08em;
 }
 
 .pin-card strong {
   color: #283979;
-  font-size: 28px;
+  font-size: calc(28px * var(--text-scale, 1));
   letter-spacing: .16em;
 }
 
 .player-count {
   margin: 13px 0 4px;
   color: #696f7a;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 
 .host-game-actions {
@@ -234,11 +253,11 @@ body.player-mode .live-bar {
   }
 
   .live-score-name {
-    font-size: 21px;
+    font-size: calc(21px * var(--text-scale, 1));
   }
 
   .live-score-total {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
 
   body.player-mode .board-workspace {
@@ -255,5 +274,522 @@ body.player-mode .live-bar {
     min-height: 100%;
     flex-basis: min(100%, 190px);
     padding: 7px;
+  }
+}
+
+span.category-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The slot preserves the desktop flex layout when scores move into the dialog. */
+.live-scoreboard-slot {
+  display: contents;
+}
+
+.live-player-summary,
+.live-scores-button {
+  display: none;
+}
+
+.board-viewport.is-touch-pannable {
+  touch-action: pinch-zoom;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scores-modal .live-scoreboard {
+  flex: 0 0 auto;
+  margin: 0;
+  overflow: visible;
+}
+
+.scores-modal .live-scoreboard-heading {
+  color: #293780;
+}
+
+.scores-modal .live-scoreboard-status {
+  color: #696f7a;
+}
+
+.live-score-position {
+  display: none;
+}
+
+.scores-modal .live-scoreboard-list {
+  display: block;
+  overflow: visible;
+}
+
+.scores-modal .live-scoreboard.is-empty .live-scoreboard-list {
+  display: none;
+}
+
+.scores-modal .live-score-card {
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  border: 0;
+  border-bottom: 1px solid #e3e7ef;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.scores-modal .live-score-card:last-child {
+  border-bottom: 0;
+}
+
+.scores-modal .live-score-card .card-body {
+  display: block !important;
+  padding: 13px 0 !important;
+}
+
+.scores-modal .live-score-identity {
+  display: grid !important;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center !important;
+  gap: 10px !important;
+  text-align: left !important;
+}
+
+.scores-modal .live-score-position {
+  display: block;
+  color: #696f7a;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-variant-numeric: tabular-nums;
+}
+
+.scores-modal .live-score-name {
+  max-width: 100%;
+  font-size: calc(16px * var(--text-scale, 1));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.scores-modal .live-score-total {
+  max-width: 12ch;
+  font-size: calc(16px * var(--text-scale, 1));
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.scores-modal .live-score-editor {
+  margin-top: 10px;
+}
+
+.scores-modal .live-score-input,
+.scores-modal .live-score-editor .btn {
+  min-height: 44px;
+  font-size: calc(16px * var(--text-scale, 1));
+}
+
+.scores-modal .live-score-editor .btn {
+  width: 44px;
+  flex-basis: 44px;
+}
+
+@media (max-width: 850px), (max-height: 500px) and (pointer: coarse) {
+  body.player-mode,
+  body.host-mode {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body:is(.player-mode, .host-mode) .editor-screen {
+    height: 100%;
+    min-height: 0;
+  }
+
+  body:is(.player-mode, .host-mode) .board-workspace {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    min-width: 0;
+    padding: max(6px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) 0 max(7px, env(safe-area-inset-left));
+    overflow: hidden;
+  }
+
+  body:is(.player-mode, .host-mode) .board-display-title-wrap {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 7px;
+  }
+
+  body:is(.player-mode, .host-mode) .board-display-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: calc(clamp(18px, 4vw, 22px) * var(--text-scale, 1));
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  body:is(.player-mode, .host-mode) .board-viewport {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  body:is(.player-mode, .host-mode) .game-board-grid.is-live-game {
+    min-height: max(100%, 490px);
+    height: auto;
+    grid-template-rows: minmax(58px, max-content) repeat(var(--row-count), minmax(64px, 1fr));
+  }
+
+  body:is(.player-mode, .host-mode) .category-name {
+    color: #cbd3ff;
+    font-size: calc(15px * var(--text-scale, 1));
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  body:is(.player-mode, .host-mode) .live-scoreboard-slot {
+    display: none;
+  }
+
+  body:is(.player-mode, .host-mode) .live-bar {
+    position: static;
+    z-index: auto;
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 58px;
+    margin-top: 7px;
+    border-radius: 12px 12px 0 0;
+    padding: 5px 7px max(5px, env(safe-area-inset-bottom));
+    font-size: calc(13px * var(--text-scale, 1));
+  }
+
+  body:is(.player-mode, .host-mode) .live-bar > .live-session-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  body.player-mode .live-bar > .live-session-label {
+    display: none !important;
+  }
+
+  body.player-mode .live-player-summary {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.2;
+  }
+
+  .live-player-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #3e724d;
+  }
+
+  .live-player-points {
+    color: #293780;
+    font-size: calc(15px * var(--text-scale, 1));
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body:is(.player-mode, .host-mode) .live-scores-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body:is(.player-mode, .host-mode) .live-bar .btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    font-size: calc(14px * var(--text-scale, 1));
+    white-space: nowrap;
+  }
+
+  body:is(.player-mode, .host-mode) .scores-modal .modal-dialog {
+    min-height: 0;
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-width: 600px;
+    margin: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    margin-inline: auto;
+    max-height: calc(100vh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  body:is(.player-mode, .host-mode) .scores-modal .modal-content {
+    max-height: inherit;
+  }
+
+  body:is(.player-mode, .host-mode) .scores-modal .modal-body {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.live-scores-button .bi {
+  font-size: calc(20px * var(--text-scale, 1));
+}
+
+/* Leave, the host's next step and the accessibility button share the corner, far from the PIN. */
+.screen-corner {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 1036;
+  display: none;
+  gap: 8px;
+}
+
+body:is(.player-mode, .host-mode) .screen-corner,
+.editor-screen.is-previewing .screen-corner {
+  display: flex;
+}
+
+body:is(.player-mode, .host-mode) .board-display-title-wrap {
+  min-height: 60px;
+  margin-bottom: 8px;
+  padding: 6px 170px 0;
+  align-items: center;
+}
+
+body.host-mode .board-display-title-wrap {
+  padding-inline: 220px;
+}
+
+body:is(.player-mode, .host-mode) .editor-screen .preview-exit-button {
+  display: none;
+}
+
+.board-done {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.board-done > div {
+  max-width: min(440px, 92%);
+  border: 3px solid #000;
+  border-radius: 14px;
+  padding: 26px 34px;
+  background: #1d2768;
+  color: #fff;
+  box-shadow: 0 16px 50px #000a;
+  pointer-events: auto;
+  text-align: center;
+}
+
+.board-done h2 {
+  margin: 0 0 16px;
+  font-size: calc(24px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.board-done .btn {
+  min-height: 52px;
+  padding-inline: 28px;
+  font-size: calc(19px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.live-score-card {
+  position: relative;
+}
+
+/* Removing a player is rare, so its button stays quiet until it is needed. */
+.live-score-kick.btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  min-height: 26px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.live-score-kick.btn.btn-danger:not(:hover, :focus-visible, :active) {
+  color: #767f94 !important;
+}
+
+@media (max-width: 850px), (max-height: 500px) and (pointer: coarse) {
+  body:is(.player-mode, .host-mode) .board-display-title-wrap {
+    min-height: 52px;
+    padding: 0 160px 0 4px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  body.host-mode .board-display-title-wrap {
+    padding-right: 196px;
+  }
+
+  .scores-modal .live-score-kick.btn {
+    position: static;
+    width: auto;
+    min-height: 44px;
+    font-size: calc(14px * var(--text-scale, 1));
+    margin-bottom: 10px;
+  }
+
+  .live-score-kick::after {
+    content: ' Remove';
+  }
+}
+
+@media (pointer: coarse) {
+  .live-score-input {
+    font-size: calc(16px * var(--text-scale, 1));
+  }
+
+  #host-modal .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 575px) {
+  #host-modal .modal-footer {
+    flex-wrap: nowrap;
+  }
+
+  #host-modal .modal-footer .btn {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+  }
+}
+
+/* The dialog with scores is only for small screens. */
+@media (min-width: 851px) {
+  .live-bar .live-scores-button {
+    display: none;
+  }
+
+  .live-scoreboard.is-wide {
+    margin-left: 0;
+  }
+}
+
+/* Many players: small cards in a few rows, with the controls of the chosen card above it. */
+@media (min-width: 851px) {
+  .live-scoreboard-slot .live-scoreboard.is-crowded {
+    flex-basis: auto;
+    margin-bottom: 10px;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-scoreboard-list {
+    grid-template-columns: repeat(auto-fill, minmax(calc(116px * var(--text-scale, 1)), 1fr));
+    gap: 5px;
+    overflow: visible;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-card {
+    width: 100%;
+    min-height: 0;
+    height: auto !important;
+    border-radius: 7px;
+  }
+
+  .live-scoreboard-slot .is-crowded .card-body {
+    padding: 4px 8px !important;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-identity {
+    flex-direction: row !important;
+    justify-content: space-between;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-name {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    font-size: calc(15px * var(--text-scale, 1));
+    text-align: left;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-total {
+    font-size: calc(15px * var(--text-scale, 1));
+  }
+
+  .live-scoreboard-slot .is-crowded :is(.live-score-editor, .live-score-kick) {
+    position: absolute;
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 4px);
+    left: 0;
+    z-index: 5;
+    display: none;
+    width: 168px;
+    margin: 0;
+    box-shadow: 0 4px 14px #0007;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-kick.btn {
+    top: auto;
+    right: auto;
+    left: 172px;
+    width: 38px;
+    min-height: 40px;
+    background: #fff;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-card:focus-within :is(.live-score-editor, .live-score-kick) {
+    display: flex;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-card:nth-last-child(-n+2) :is(.live-score-editor) {
+    right: 0;
+    left: auto;
+  }
+
+  .live-scoreboard-slot .is-crowded .live-score-card:nth-last-child(-n+2) .live-score-kick.btn {
+    right: 172px;
+    left: auto;
+  }
+}
+
+/* The host only sees the PIN: one button, without a box around it. */
+body.host-mode .live-bar {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+body.host-mode .live-session-label {
+  display: none !important;
+}
+
+.live-bar {
+  border-radius: 10px;
+}
+
+.live-bar #open-host-controls {
+  border-radius: 10px;
+}
+
+@media (max-width: 850px), (max-height: 500px) and (pointer: coarse) {
+  body.host-mode .live-bar #open-host-controls {
+    flex: 1 1 auto;
   }
 }

@@ -1,22 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <%- include('../../partials/head', { title: 'Your boards · Jeopardy Maker', styles: ['/css/pages/boards/boards.css'] }) %>
+  <%- include('../../partials/head', { title: 'Your boards · Jeopardy Maker', styles: ['/css/shared/drag.css', '/css/pages/boards/boards.css'] }) %>
 </head>
 <body class="boards-page" data-page="boards">
   <header class="boards-header">
     <div class="container-xl boards-header-content">
-      <a class="btn btn-outline-secondary boards-home-link" href="/">
-        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Home
-      </a>
+      <div class="boards-header-start">
+        <a class="btn btn-secondary boards-home-link" href="/">
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span>Home</span>
+        </a>
+      </div>
       <div class="boards-heading"><h1>Your boards</h1></div>
-      <button class="btn btn-primary boards-new-button" id="new-board" type="button">
-        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New board
-      </button>
+      <div class="boards-header-actions">
+        <button class="btn btn-secondary" id="new-folder" type="button">
+          <i class="bi bi-folder-plus me-1" aria-hidden="true"></i>New folder
+        </button>
+        <button class="btn btn-primary boards-new-button" id="new-board" type="button">
+          <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New board
+        </button>
+        <%- include('../../partials/accessibility-button') %>
+      </div>
     </div>
   </header>
   <main class="container-xl boards-main">
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" id="board-list" aria-live="polite"></div>
+    <div class="folder-list" id="folder-list"></div>
+    <section class="loose-boards" id="loose-boards" aria-label="Boards">
+      <h2 class="loose-title d-none" id="loose-title">Not in a folder</h2>
+      <p class="drop-note d-none" id="loose-empty">Drag a board here to take it out of its folder.</p>
+      <div class="board-grid" id="board-list"></div>
+    </section>
+    <div class="visually-hidden sr-announcer" aria-live="polite"></div>
     <section class="boards-empty d-none d-flex flex-column align-items-center py-5 text-center" id="empty-state" aria-live="polite">
       <span class="boards-empty-icon"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></span>
       <h2>No boards yet</h2>
@@ -26,6 +40,7 @@
       </button>
     </section>
   </main>
+  <%- include('../../partials/accessibility-dialog') %>
   <%- include('../../partials/footer-scripts', { script: '/js/app.js' }) %>
 </body>
 </html>

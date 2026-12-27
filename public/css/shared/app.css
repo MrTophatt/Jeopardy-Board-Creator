@@ -3,7 +3,8 @@
   --board-blue: #2a3698;
   --board-blue-deep: #222b7c;
   --board-line: #000;
-  --board-text-muted: #8294e7;
+  --board-text-muted: #b9c4ff;
+  --gold: #ffd35c;
   --page-blue: #2a3698;
 }
 
@@ -37,15 +38,19 @@ body {
   padding-bottom: 0;
 }
 
-.board-workspace.has-live-scoreboard .board-viewport {
-  padding: 0;
+.board-frame {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
 }
 
 .board-viewport {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  padding: 0 86px 86px 0;
 }
 
 .simple-modal-content {
@@ -74,10 +79,6 @@ body {
     padding-bottom: 0;
   }
 
-  .board-viewport {
-    padding-right: 64px;
-    padding-bottom: 70px;
-  }
 }
 
 @media (max-width: 575px) {
@@ -89,4 +90,32 @@ body {
   .board-workspace.has-live-scoreboard {
     padding-bottom: 0;
   }
+}
+
+/* Messages never block taps, and stay clear of the buzzer during a live game. */
+.toast-container,
+.toast-container .toast {
+  pointer-events: none;
+}
+
+.toast-container .btn-close {
+  pointer-events: auto;
+}
+
+body:is(.player-mode, .host-mode) .toast-container {
+  top: env(safe-area-inset-top);
+  bottom: auto !important;
+}
+
+body:is(.player-mode, .host-mode) .toast-container .btn-close {
+  pointer-events: none;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.board-workspace[inert] {
+  visibility: hidden;
 }

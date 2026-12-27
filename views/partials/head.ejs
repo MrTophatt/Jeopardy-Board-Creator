@@ -1,10 +1,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17235f">
+<script src="/js/shared/applyAccessibility.js"></script>
 <title><%= title %></title>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
+<link rel="icon" type="image/svg+xml" href="/images/icon.svg">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
 <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
 <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
-<link rel="stylesheet" href="/vendor/easymde/easymde.min.css">
+<% if (locals.hasEditor) { %><link rel="stylesheet" href="/vendor/easymde/easymde.min.css"><% } %>
+<link rel="stylesheet" href="/css/features/live-game/join-game.css">
 <% styles.forEach(style => { %>
   <link rel="stylesheet" href="<%= style %>">
 <% }); %>
+<link rel="stylesheet" href="/css/shared/buttons.css">
+<link rel="stylesheet" href="/css/shared/accessibility.css">
+<link rel="stylesheet" href="/css/shared/contrast.css">

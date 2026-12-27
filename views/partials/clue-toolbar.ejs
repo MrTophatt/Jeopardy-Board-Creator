@@ -1,0 +1,40 @@
+<!-- One toolbar for both texts. It works on the one that was used last. -->
+<div class="clue-toolbar" id="clue-toolbar" role="toolbar" aria-label="Clue formatting">
+  <div role="group" aria-label="Text">
+    <button type="button" data-action="bold" title="Bold (Ctrl+B)" aria-label="Bold (Ctrl+B)" aria-pressed="false"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
+    <button type="button" data-action="italic" title="Italic (Ctrl+I)" aria-label="Italic (Ctrl+I)" aria-pressed="false"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
+    <button type="button" data-action="heading" title="Big text" aria-label="Big text" aria-pressed="false"><i class="bi bi-type-h1" aria-hidden="true"></i></button>
+    <button type="button" data-action="unordered" title="Bulleted list" aria-label="Bulleted list" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+    <div class="dropdown">
+      <button type="button" data-bs-toggle="dropdown" aria-expanded="false" title="More formatting" aria-label="More formatting"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+      <ul class="dropdown-menu">
+        <li><button class="dropdown-item" type="button" data-action="ordered"><i class="bi bi-list-ol" aria-hidden="true"></i> Numbered list</button></li>
+        <li><button class="dropdown-item" type="button" data-action="strike"><i class="bi bi-type-strikethrough" aria-hidden="true"></i> Strikethrough</button></li>
+        <li><button class="dropdown-item" type="button" data-action="quote"><i class="bi bi-blockquote-left" aria-hidden="true"></i> Quote</button></li>
+        <li><button class="dropdown-item" type="button" data-action="code"><i class="bi bi-code-slash" aria-hidden="true"></i> Code</button></li>
+      </ul>
+    </div>
+  </div>
+  <div role="group" aria-label="Insert">
+    <button type="button" data-action="image" title="Add a picture" aria-label="Add a picture" aria-expanded="false" aria-controls="insert-panel"><i class="bi bi-image" aria-hidden="true"></i><span>Picture</span></button>
+    <button type="button" data-action="video" title="Add a video" aria-label="Add a video" aria-expanded="false" aria-controls="insert-panel"><i class="bi bi-camera-video-fill" aria-hidden="true"></i><span>Video</span></button>
+    <button type="button" data-action="audio" title="Add sound" aria-label="Add sound" aria-expanded="false" aria-controls="insert-panel"><i class="bi bi-volume-up-fill" aria-hidden="true"></i><span>Sound</span></button>
+    <button type="button" data-action="link" title="Add a link (Ctrl+K)" aria-label="Add a link (Ctrl+K)" aria-expanded="false" aria-controls="insert-panel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span>Link</span></button>
+  </div>
+  <div role="group" aria-label="History">
+    <button type="button" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+    <button type="button" data-action="redo" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+  </div>
+  <div role="group" class="clue-toolbar-end">
+    <button type="button" data-action="preview" title="Preview: see it as in the game" aria-label="Preview: see it as in the game" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i><span>Preview</span></button>
+  </div>
+</div>
+<form class="insert-panel" id="insert-panel" aria-label="Insert" novalidate hidden>
+  <button class="btn btn-secondary" type="button" data-choose-file><i class="bi bi-folder2-open" aria-hidden="true"></i><span></span></button>
+  <span class="insert-or">or</span>
+  <input class="form-control" id="insert-text" type="text" aria-label="Text to show" placeholder="Text to show">
+  <input class="form-control" id="insert-address" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false">
+  <button class="btn btn-primary" type="submit">Add</button>
+  <button class="btn-close" type="button" data-close-insert aria-label="Close"></button>
+  <input id="insert-file" type="file" hidden>
+</form>

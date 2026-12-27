@@ -1,67 +1,44 @@
+/* The board in games and in the preview. The editor has its own look in board-editing.css. */
 .game-board-grid {
-  width: 100%;
   position: relative;
-  min-width: calc(108px + var(--category-count) * 148px);
-  height: 100%;
-  min-height: 462px;
   display: grid;
-  grid-template-columns: 100px repeat(var(--category-count), minmax(145px, 1fr));
-  grid-template-rows: 58px repeat(var(--row-count), minmax(64px, 1fr));
-  gap: 3px;
-  border: 4px solid #000;
-  background: #000;
   overflow: visible;
 }
 
 .game-board-grid.is-live-game {
+  width: 100%;
   min-width: calc(var(--category-count) * 148px);
+  height: 100%;
+  /* As tall as its rows, or the black lines would stop halfway down a long board. */
+  min-height: max(462px, calc(66px + var(--row-count) * 67px));
   grid-template-columns: repeat(var(--category-count), minmax(145px, 1fr));
+  grid-template-rows: 58px repeat(var(--row-count), minmax(64px, 1fr));
+  gap: 3px;
+  border: 4px solid #000;
+  background: #000;
 }
 
-.game-board-grid.is-live-game > .board-corner,
-.game-board-grid.is-live-game > .point-header {
+.game-board-grid.is-live-game > :is(.board-corner, .point-header) {
   display: none;
 }
 
-.board-corner,
 .category-header,
-.point-header,
 .clue-tile {
   min-width: 0;
   background: var(--board-blue);
   color: #fff;
 }
 
-.board-corner {
-  background: transparent;
-}
-
-.category-header {
-  position: relative;
+/* Category names stay exactly in place while the board scrolls, below the black edge of the board.
+   The shadows are that edge and the lines between the names. */
+.is-live-game > .category-header {
+  position: sticky;
+  top: 4px;
+  z-index: 6;
   display: flex;
   align-items: center;
-  gap: 3px;
   padding: 5px 6px;
-  background: var(--board-blue);
-}
-
-.is-reorder-shifted {
-  will-change: transform;
-}
-
-.is-reorder-source,
-.is-reorder-returning {
-  position: relative;
-  z-index: 5;
-}
-
-.is-reorder-source {
-  opacity: .94;
-  transition: none;
-}
-
-.is-reorder-returning {
-  transition: transform 180ms cubic-bezier(.2, .7, .25, 1);
+  box-shadow: 0 0 0 3px #000, 0 -1px 0 3px #000;
 }
 
 .category-name {
@@ -70,234 +47,91 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #9daada;
-  font-size: clamp(15px, 1.45vw, 25px);
+  color: #ccd4fb;
+  font-size: calc(clamp(15px, 1.45vw, 25px) * var(--text-scale, 1));
   line-height: 1.2;
   text-align: center;
 }
 
-.category-name::placeholder {
-  color: #9daada;
-  opacity: 1;
-}
-
-.category-name:focus {
-  color: #d8defb;
-}
-
-.point-adjustments {
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  flex-direction: column;
-  transform: translateY(-50%);
-  opacity: 0;
-  visibility: hidden;
-  z-index: 2;
-  transition: opacity .12s ease;
-}
-
-.point-header:hover .point-adjustments,
-.point-header:focus-within .point-adjustments,
-.point-header.is-active .point-adjustments {
-  opacity: 1;
-  visibility: visible;
-}
-
-.icon-button {
-  width: 24px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: #fff500;
-  color: #050505;
-  font-size: 15px;
-}
-
-.icon-button:hover,
-.icon-button:focus-visible {
-  background: #ffed00;
-  color: #000;
-}
-
-.action-tab [data-action^="drag-"] {
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.action-tab [data-action^="drag-"]:active {
-  cursor: grabbing;
-}
-
-.point-header {
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: var(--board-blue);
-}
-
-.point-value {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  padding: 0 4px;
-  appearance: textfield;
-  background: transparent;
-  color: #fff;
-  font-size: clamp(17px, 1.2vw, 21px);
-  text-align: center;
-}
-
-.point-value:focus {
-  background: #3849bd;
-}
-
-.point-value::-webkit-inner-spin-button,
-.point-value::-webkit-outer-spin-button {
-  margin: 0;
-  appearance: none;
-}
-
-.point-adjustments .icon-button {
-  width: 19px;
-  height: 19px;
-  font-size: 15px;
-}
-
-.action-tab {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff500;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .1s ease;
-}
-
-.action-tab.is-active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.board-controls-overlay {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.row-action-tab {
-  width: 82px;
-  height: 44px;
-  gap: 4px;
-}
-
-.column-action-tab {
-  width: 44px;
-  height: 82px;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.action-tab .icon-button {
-  width: 36px;
-  height: 36px;
-  background: transparent;
-  font-size: 19px;
-}
-
-.action-tab .icon-button:hover,
-.action-tab .icon-button:focus-visible {
-  background: #e4d900;
-}
-
-.action-tab .icon-button:disabled {
-  opacity: .35;
-}
-
 .clue-tile {
   position: relative;
-  display: grid;
-  place-items: center;
   border: 0;
-  border-radius: 0;
-  padding: 8px;
   color: var(--board-text-muted);
   transition: background-color .12s ease, color .12s ease;
 }
 
-.clue-tile:hover:not(:disabled) {
+.is-live-game > .clue-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  padding: 8px;
+}
+
+.is-live-game > .clue-tile:hover {
   z-index: 1;
   background: #3b52d7;
   color: #d6ddff;
 }
 
-.clue-tile.is-selected {
-  z-index: 2;
-  outline: 3px solid #fff500;
-  outline-offset: -3px;
-}
-
-.clue-tile.has-content {
-  color: #bec9fa;
-}
-
-.clue-tile.is-used {
-  background: #25347f;
-  color: #5266b2;
-}
-
-.clue-tile:disabled {
-  cursor: default;
-  opacity: 1;
-}
-
 .clue-points {
-  font-size: clamp(20px, 1.65vw, 27px);
   font-weight: 500;
   line-height: 1;
 }
 
-.clue-tile > .bi {
+.is-live-game > .clue-tile > .bi {
   position: absolute;
   top: 7px;
   right: 8px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
+}
+
+/* Classic gold values. */
+.game-board-grid.is-live-game .category-name {
+  padding: 0 2px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.game-board-grid.is-live-game .clue-tile .clue-points {
+  color: var(--gold);
+  font-size: calc(clamp(22px, 2.6vw, 44px) * var(--text-scale, 1));
+  font-weight: 800;
+  text-shadow: 2px 2px 0 #0b1147;
+}
+
+.game-board-grid.is-live-game .clue-tile.is-used {
+  background: #1d2768;
+}
+
+.game-board-grid.is-live-game .clue-tile.is-used .clue-points {
+  opacity: .28;
+  text-shadow: none;
+}
+
+.game-board-grid.is-live-game .clue-tile.can-review .clue-points {
+  opacity: .7;
+}
+
+.is-live-game > .clue-tile[aria-disabled="true"] {
+  cursor: default;
+}
+
+.is-live-game > .clue-tile[aria-disabled="true"]:hover {
+  background: var(--board-blue);
+}
+
+.clue-tile:focus-visible {
+  z-index: 2;
+  outline: 4px solid #fff;
+  outline-offset: -5px;
+}
+
+.board-viewport {
+  scroll-padding: 66px 8px 8px;
 }
 
 @media (max-width: 850px) {
-
-  .game-board-grid {
-    min-height: 490px;
-  }
-
-  .row-action-tab {
-    width: 56px;
-    height: 38px;
-  }
-
-  .column-action-tab {
-    width: 38px;
-    height: 64px;
-  }
-
-  .action-tab .icon-button {
-    width: 25px;
-    height: 30px;
-    font-size: 16px;
+  .game-board-grid.is-live-game {
+    min-height: max(490px, calc(66px + var(--row-count) * 67px));
   }
 }

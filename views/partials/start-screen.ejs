@@ -1,23 +1,45 @@
-<main class="start-screen d-none d-flex align-items-center justify-content-center min-vh-100 p-4 text-center" id="start-screen">
-  <div class="start-screen-content">
-    <h1>Jeopardy Maker</h1>
-    <div class="start-screen-actions d-grid gap-3 mt-4">
-      <a class="start-choice card flex-row align-items-center gap-3 p-3 text-start text-decoration-none" href="/boards">
-        <i class="bi bi-grid-3x3-gap fs-4 flex-shrink-0" aria-hidden="true"></i>
-        <span class="d-flex flex-column flex-grow-1">
-          <strong>Create a board</strong>
-          <small>Open your saved boards or make a new one.</small>
-        </span>
-        <i class="bi bi-chevron-right flex-shrink-0" aria-hidden="true"></i>
-      </a>
-      <button class="start-choice card flex-row align-items-center gap-3 p-3 text-start" id="start-join-game" type="button">
-        <i class="bi bi-box-arrow-in-right fs-4 flex-shrink-0" aria-hidden="true"></i>
-        <span class="d-flex flex-column flex-grow-1">
-          <strong>Join a game</strong>
-          <small>Enter a game PIN and your name.</small>
-        </span>
-        <i class="bi bi-chevron-right flex-shrink-0" aria-hidden="true"></i>
-      </button>
-    </div>
+<div class="start-screen<%= locals.isHome ? '' : ' d-none' %>" id="start-screen">
+  <div class="start-top">
+    <header class="container-xl start-nav">
+      <a class="start-brand" href="/"><span aria-hidden="true">J</span>Jeopardy Maker</a>
+      <%- include('accessibility-button') %>
+    </header>
+    <div class="start-board"><section class="container-xl start-hero">
+      <div>
+        <h1>Make your own Jeopardy game</h1>
+        <p>Write the questions, share a PIN, and play together. Everyone follows the board and buzzes in on their own phone or computer.</p>
+        <div class="start-actions">
+          <a class="btn btn-primary" href="/boards"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>Your boards</a>
+          <button class="btn btn-secondary" id="start-join-game"<% if (locals.isHome) { %> data-bs-toggle="modal" data-bs-target="#join-modal"<% } %> type="button"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Join a game</button>
+        </div>
+        <a class="start-continue d-none" id="start-continue"></a>
+        <p class="start-free">Free, with no ads and no account.</p>
+      </div>
+    </section></div>
   </div>
-</main>
+
+  <main class="container-xl start-main">
+    <section>
+      <h2>How it works</h2>
+      <ol class="start-steps">
+        <li><h3>Build a board</h3><p>Name the categories and write the clues. You can add pictures, sound and video.</p></li>
+        <li><h3>Share the PIN</h3><p>Players open the link or scan the QR code on their own device and type a name. There is nothing to install.</p></li>
+        <li><h3>Play</h3><p>You open the tiles, see the answers and who buzzed first, and give the points. Players only see the board and the questions, so keep your own screen to yourself.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What you can do</h2>
+      <ul class="start-features">
+        <li><i class="bi bi-grid-3x3" aria-hidden="true"></i><div><h3>Small or large boards</h3><p>Up to 11 categories, with up to 10 questions in each.</p></div></li>
+        <li><i class="bi bi-collection" aria-hidden="true"></i><div><h3>Several boards in one game</h3><p>Put boards in a folder and play them in a row. Scores carry over.</p></div></li>
+        <li><i class="bi bi-people" aria-hidden="true"></i><div><h3>Up to 30 players</h3><p>Anyone else can join as a spectator.</p></div></li>
+        <li><i class="bi bi-star" aria-hidden="true"></i><div><h3>Daily Doubles</h3><p>Choose the tiles yourself or have them picked at random.</p></div></li>
+        <li><i class="bi bi-stopwatch" aria-hidden="true"></i><div><h3>Fair buzzers</h3><p>The order is based on reaction time, not on who has the faster internet.</p></div></li>
+        <li><i class="bi bi-universal-access" aria-hidden="true"></i><div><h3>Easier to read and play</h3><p>Larger text, high contrast, less motion, and clues read aloud.</p></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <%- include('site-footer') %>
+</div>

@@ -1,0 +1,522 @@
+/* The window for writing a clue: header, toolbar, two texts, and the save buttons. */
+.clue-editor-dialog {
+  width: min(1080px, calc(100vw - 32px));
+  max-width: none;
+}
+
+.clue-editor-content {
+  max-height: calc(100dvh - 32px);
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #252d42;
+}
+
+.clue-editor-header,
+.clue-editor-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+}
+
+.clue-editor-header h1 {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: calc(21px * var(--text-scale, 1));
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.clue-editor-footer .daily-double-switch {
+  margin-right: auto;
+}
+
+/* Toolbar */
+.clue-toolbar {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  border-block: 1px solid #dfe3ee;
+  padding: 6px 14px;
+  background: #f5f7fb;
+}
+
+.clue-toolbar > div {
+  display: flex;
+  gap: 2px;
+}
+
+.clue-toolbar-end {
+  margin-left: auto;
+}
+
+.clue-toolbar button:not(.dropdown-item),
+.image-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--button-size);
+  height: var(--button-size);
+  border: 0;
+  border-radius: 8px;
+  padding: 0 9px;
+  background: transparent;
+  color: var(--button-text);
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+}
+
+.clue-toolbar button > .bi,
+.image-bar button > .bi {
+  font-size: 18px;
+}
+
+:is(.clue-toolbar, .image-bar) button:is([aria-pressed="true"], [aria-expanded="true"], .show, :active) {
+  background: #cfdafa;
+  color: #14307f;
+}
+
+@media (hover: hover) {
+  :is(.clue-toolbar, .image-bar) button:not(.dropdown-item, [aria-pressed="true"], [aria-expanded="true"]):hover {
+    background: var(--button-hover);
+  }
+}
+
+:is(.clue-toolbar, .image-bar) button:disabled {
+  opacity: .4;
+}
+
+.insert-panel {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #dfe3ee;
+  padding: 10px 18px;
+  background: #f5f7fb;
+}
+
+.insert-panel[hidden],
+.insert-panel [hidden] {
+  display: none;
+}
+
+.insert-panel .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.insert-panel .form-control {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--button-size);
+}
+
+.insert-panel #insert-address {
+  flex-grow: 2;
+}
+
+/* The question and the answer */
+.clue-editor-body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px 6px;
+}
+
+.clue-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clue-pane > label {
+  margin-bottom: 6px;
+  font-size: calc(17px * var(--text-scale, 1));
+  font-weight: 650;
+}
+
+.clue-field {
+  position: relative;
+  height: clamp(130px, 46dvh, 420px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f0f3fa;
+}
+
+.clue-pane.is-active .clue-field:focus-within {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--button-main);
+}
+
+.clue-pane.is-dropping .clue-field::after,
+.clue-pane.is-loading .clue-field::after {
+  content: 'Drop it here';
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--button-main);
+  border-radius: inherit;
+  background: #eaf1ffe6;
+  color: #14307f;
+  font-size: calc(20px * var(--text-scale, 1));
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.clue-pane.is-loading .clue-field::after {
+  content: 'Adding…';
+}
+
+.clue-field .EasyMDEContainer {
+  height: 100%;
+}
+
+.clue-field .EasyMDEContainer .CodeMirror {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: #1d2438;
+  font: calc(19px * var(--text-scale, 1))/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* The whole field shows the focus. */
+.clue-field .CodeMirror-code {
+  outline: 0;
+}
+
+.clue-field .CodeMirror .cm-quote {
+  color: #4c5668;
+}
+
+.clue-field .CodeMirror-lines {
+  padding: 14px 0 70px;
+}
+
+.clue-field .CodeMirror pre.CodeMirror-line,
+.clue-field .CodeMirror pre.CodeMirror-line-like {
+  padding-inline: 16px;
+}
+
+.clue-field .CodeMirror pre.CodeMirror-placeholder {
+  color: #67708a;
+}
+
+.clue-field .EasyMDEContainer .CodeMirror .cm-formatting {
+  color: #8089a5;
+  font-weight: 400;
+}
+
+.clue-field .CodeMirror .cm-link {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+.clue-field .CodeMirror .cm-header {
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.clue-field .is-quote {
+  border-left: 4px solid #a9b7e4;
+}
+
+.clue-field .is-code,
+.clue-field .CodeMirror .cm-comment {
+  background: #dfe5f3;
+  font-family: ui-monospace, monospace;
+}
+
+/* Media inside the text */
+.media-piece {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 4px 0;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.media-piece-image,
+.media-piece-audio {
+  width: 100%;
+}
+
+.media-piece .clue-rich-text {
+  --image-max-height: min(30dvh, 230px);
+}
+
+.media-piece .clue-rich-text .clue-image {
+  float: none;
+  margin-block: 0;
+  cursor: pointer;
+}
+
+.media-piece.is-selected .clue-image {
+  outline: 3px solid var(--button-main);
+}
+
+.media-piece p,
+.media-piece .media-embed {
+  margin: 0;
+}
+
+.media-piece audio {
+  display: block;
+  width: calc(100% - 44px);
+  height: 44px;
+}
+
+.media-piece video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.media-piece-youtube > span,
+.media-piece.is-missing > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 6px 50px 6px 8px;
+  background: #dfe5f3;
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+.media-piece-youtube img {
+  width: 128px;
+  border-radius: 5px;
+}
+
+.media-piece-youtube .bi-youtube {
+  color: #d00;
+  font-size: 24px;
+}
+
+.media-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: #1b2442d9;
+  color: #fff;
+  font-size: 14px;
+}
+
+.media-remove:hover {
+  background: #b3192e;
+}
+
+/* The selected picture */
+.image-bar {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 10px;
+  border-radius: 10px;
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 3px 16px #14285144;
+}
+
+.image-bar[hidden],
+.image-resize-handle[hidden] {
+  display: none;
+}
+
+.image-bar > div {
+  display: flex;
+}
+
+.image-bar button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 7px;
+}
+
+.image-resize-handle {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 0;
+  background: var(--button-main);
+  color: #fff;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* The preview has the colors of the game screen. */
+.markdown-preview {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  overflow: auto;
+  padding: 18px;
+  background: var(--board-blue, #2a3698);
+  color: #fff;
+  font-size: calc(26px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.markdown-preview a {
+  color: #bcd0ff;
+}
+
+.markdown-preview .clue-rich-text {
+  --image-max-height: min(34dvh, 280px);
+}
+
+@media (max-width: 699px) {
+  .clue-editor-dialog {
+    width: calc(100vw - 16px);
+    margin: 8px auto;
+  }
+
+  .clue-editor-content {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .clue-editor-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 12px 4px;
+  }
+
+  .clue-field {
+    height: clamp(120px, 23dvh, 260px);
+  }
+
+  .clue-pane.is-active .clue-field {
+    height: clamp(150px, 31dvh, 340px);
+  }
+
+  .clue-toolbar {
+    gap: 2px 4px;
+    padding: 4px 8px;
+  }
+
+  .clue-toolbar button > span {
+    display: none;
+  }
+
+  .clue-toolbar button:not(.dropdown-item) {
+    min-width: 42px;
+    padding: 0;
+  }
+
+  .insert-panel {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .insert-panel .insert-or {
+    display: none;
+  }
+
+  .insert-panel [data-choose-file],
+  .insert-panel #insert-text {
+    flex: 1 1 100%;
+  }
+
+  .clue-editor-header,
+  .clue-editor-footer {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .clue-editor-footer .daily-double-switch {
+    flex: 1 1 100%;
+  }
+
+  .clue-editor-footer .btn {
+    flex: 1 1 0;
+  }
+
+  .media-piece-youtube img {
+    width: 92px;
+  }
+
+  .clue-editor-footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-height: 500px) {
+  .clue-editor-dialog {
+    margin: 6px auto;
+  }
+
+  .clue-editor-content {
+    max-height: calc(100dvh - 12px);
+  }
+
+  .clue-editor-header,
+  .clue-editor-footer {
+    padding-block: 4px;
+  }
+
+  .clue-toolbar {
+    padding-block: 2px;
+  }
+
+  .clue-toolbar button > span {
+    display: none;
+  }
+
+  .clue-editor-body {
+    padding-top: 6px;
+  }
+}
+
+@media (pointer: coarse) {
+  .image-bar button {
+    min-width: 40px;
+    height: 42px;
+  }
+
+  .image-resize-handle,
+  .media-remove {
+    width: 40px;
+    height: 40px;
+  }
+}
